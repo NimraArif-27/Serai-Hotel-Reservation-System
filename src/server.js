@@ -2,6 +2,8 @@ const express = require('express');
 const mongoose = require('mongoose');
 const path = require('path');
 const bookingRoutes = require('./routes/booking');
+const feedbackRoutes = require('./routes/feedback');
+
 
 const app = express();
 const port = 3000;
@@ -22,7 +24,7 @@ mongoose.connect('mongodb://127.0.0.1:27017/serai', {
 
 // Routes
 app.use('/api/contact', require('./routes/contact'));
-app.use('/api/feedback', require('./routes/feedback'));
+app.use('/api/feedback', feedbackRoutes);
 
 app.use(express.json());
 app.use('/api/bookings', bookingRoutes);
