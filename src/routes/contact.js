@@ -16,4 +16,16 @@ router.post('/', async (req, res) => {
   }
 });
 
+
+// GET all contact messages
+router.get('/', async (req, res) => {
+  try {
+    const messages = await Contact.find().sort({ createdAt: -1 });
+    res.json(messages);
+  } catch (err) {
+    console.error('Error fetching contacts:', err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 module.exports = router;
