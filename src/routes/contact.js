@@ -28,4 +28,20 @@ router.get('/', async (req, res) => {
   }
 });
 
+
+// DELETE a contact message by ID
+router.delete('/:id', async (req, res) => {
+  try {
+    const deleted = await Contact.findByIdAndDelete(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ message: 'Contact not found' });
+    }
+    res.json({ message: 'Contact deleted successfully' });
+  } catch (err) {
+    console.error('Error deleting contact:', err);
+    res.status(500).json({ message: 'Server error while deleting contact' });
+  }
+});
+
+
 module.exports = router;
