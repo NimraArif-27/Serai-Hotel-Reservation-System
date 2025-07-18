@@ -840,7 +840,12 @@
           <td class="px-6 py-4 whitespace-nowrap">${msg.name}</td>
           <td class="px-6 py-4 whitespace-nowrap">${msg.email}</td>
           <td class="px-6 py-4 whitespace-nowrap">${msg.phone || 'N/A'}</td>
-          <td class="px-6 py-4">${msg.message}</td>
+          <td class="px-6 py-4 max-w-xs break-words whitespace-normal text-gray-700 cursor-pointer"
+              onclick="toggleMessage(this)"
+              data-full="${msg.message}">
+            ${msg.message.split(" ").slice(0, 30).join(" ") + (msg.message.split(" ").length > 30 ? '...' : '')}
+          </td>
+
           <td class="px-6 py-4 whitespace-nowrap">
             <button class="delete-contact-btn text-red-600 hover:text-red-900" data-id="${msg._id}">
               <i class="fas fa-trash"></i>
@@ -890,6 +895,18 @@ document.addEventListener('DOMContentLoaded', () => {
   loadContacts();
 });
 
+ function toggleMessage(tdElement) {
+    const fullMessage = tdElement.getAttribute('data-full');
+    const current = tdElement.textContent.trim();
+
+    if (current.endsWith('...')) {
+      tdElement.textContent = fullMessage;
+    } else {
+      const shortened = fullMessage.split(" ").slice(0, 30).join(" ") + (fullMessage.split(" ").length > 30 ? "..." : "");
+      tdElement.textContent = shortened;
+    }
+  }
+
   </script>
 
   <script>
@@ -918,7 +935,12 @@ document.addEventListener('DOMContentLoaded', () => {
           <td class="px-6 py-4 whitespace-nowrap">${rev.name}</td>
           <td class="px-6 py-4 whitespace-nowrap">${rev.email}</td>
           <td class="px-6 py-4 whitespace-nowrap">${rev.rating || 'N/A'}</td>
-          <td class="px-6 py-4 max-w-xs break-words whitespace-normal">${rev.message}</td>
+          <td class="px-6 py-4 max-w-xs break-words whitespace-normal text-gray-700 cursor-pointer"
+              onclick="toggleMessage(this)"
+              data-full="${rev.message}">
+            ${rev.message.split(" ").slice(0, 35).join(" ") + (rev.message.split(" ").length > 35 ? '...' : '')}
+          </td>
+
           <td class="px-6 py-4 whitespace-nowrap">
             <button class="delete-feedback-btn text-red-600 hover:text-red-900" data-id="${rev._id}">
               <i class="fas fa-trash"></i>
@@ -967,6 +989,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Run when DOM is ready
   document.addEventListener('DOMContentLoaded', loadFeedbacks);
+
+  function toggleMessage(tdElement) {
+    const fullMessage = tdElement.getAttribute('data-full');
+    const current = tdElement.textContent.trim();
+
+    if (current.endsWith('...')) {
+      tdElement.textContent = fullMessage;
+    } else {
+      const shortened = fullMessage.split(" ").slice(0, 35).join(" ") + (fullMessage.split(" ").length > 35 ? "..." : "");
+      tdElement.textContent = shortened;
+    }
+  }
 </script>
 
 <script>
