@@ -49,5 +49,26 @@ router.get('/', async (req, res) => {
   }
 });
 
+
+// DELETE a booking by ID
+router.delete('/:id', async (req, res) => {
+  console.log("🟢 DELETE /api/bookings/" + req.params.id); // ← ADD THIS
+  try {
+    const bookingId = req.params.id;
+    const deletedBooking = await Booking.findByIdAndDelete(bookingId);
+    if (!deletedBooking) {
+      console.log("❌ Booking not found in DB.");
+      return res.status(404).json({ message: 'Booking not found' });
+    }
+    console.log("✅ Booking deleted from DB:", deletedBooking._id);
+    res.json({ message: 'Booking deleted successfully' });
+  } catch (error) {
+    console.error('❌ Delete error in route:', error);
+    res.status(500).json({ message: 'Server error during deletion' });
+  }
+});
+
+
+
 module.exports = router;
 

@@ -30,32 +30,73 @@ function loadBookings() {
           statusClass = "bg-red-100 text-red-800";
         }
 
-        const row = document.createElement("tr");
-        row.innerHTML = `
-          <td>${count++}</td>
-          <td>${booking.name}</td>
-          <td>${booking.roomType}</td>
-          <td>${checkInDate}</td>
-          <td>${checkoutDate}</td>
-          <td><span class="px-2 py-1 text-xs rounded-full ${statusClass}">
-            ${booking.paymentStatus || "N/A"}
-          </span></td>
-          <td>
-            <button class="text-green-600 hover:text-[#012305] mr-3">
-              <i class="fas fa-eye"></i>
-            </button>
-            <button class="text-yellow-600 hover:text-yellow-900 mr-3">
-              <i class="fas fa-edit"></i>
-            </button>
-            <button class="text-red-600 hover:text-red-900">
-              <i class="fas fa-trash"></i>
-            </button>
-          </td>
-        `;
-        tableBody.appendChild(row);
+      const row = document.createElement("tr");
+row.innerHTML = `
+  <td>${count++}</td>
+  <td>${booking.name}</td>
+  <td>${booking.roomType}</td>
+  <td>${checkInDate}</td>
+  <td>${checkoutDate}</td>
+  <td><span class="px-2 py-1 text-xs rounded-full ${statusClass}">
+    ${booking.paymentStatus || "N/A"}
+  </span></td>
+  <td>
+    <button class="text-green-600 hover:text-[#012305] mr-3 view-btn" data-id="${booking._id}">
+      <i class="fas fa-eye"></i>
+    </button>
+    <button class="text-yellow-600 hover:text-yellow-900 mr-3 edit-btn" data-id="${booking._id}">
+      <i class="fas fa-edit"></i>
+    </button>
+    <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${booking._id}">
+      <i class="fas fa-trash"></i>
+    </button>
+  </td>
+`;
+
+tableBody.appendChild(row);
+
       });
     })
     .catch((error) => {
       console.error("Error loading bookings:", error);
     });
 }
+
+
+
+
+// Event delegation for delete button
+document.getElementById("bookings-table-body").addEventListener("click", async (e) => {
+  const deleteBtn = e.target.closest(".delete-btn");
+  if (!deleteBtn) {
+    console.log("Clicked element is not delete button.");
+    return;
+  }
+
+  const bookingId = deleteBtn.getAttribute("data-id");
+  console.log("🟡 Booking ID to delete:", bookingId);
+
+  const confirmDelete = confirm("Are you sure you want to delete this booking?");
+  if (!confirmDelete) return;
+
+  try {
+    const res = await fetch(`http://localhost:3000/api/bookings/${bookingId}`, {
+      method: 'DELETE',
+    });
+
+    if (res.ok) {
+      alert('✅ Booking deleted successfully!');
+      loadBookings();
+    } else {
+      const err = await res.json();
+      console.error("🔴 Backend responded with error:", err);
+      alert(`Failed to delete booking: ${err.message}`);
+    }
+  } catch (error) {
+    console.error('❌ Fetch error during delete:', error);
+    alert('Error deleting booking');
+  }
+});
+
+
+
