@@ -49,6 +49,26 @@ router.get('/', async (req, res) => {
   }
 });
 
+// Get a single booking by ID
+// routes/booking.js
+router.get('/:id', async (req, res) => {
+  console.log("🧪 Incoming request for booking ID:", req.params.id);
+  try {
+    const booking = await Booking.findById(req.params.id);
+    if (!booking) {
+      console.log("❌ Booking not found in DB.");
+      return res.status(404).json({ message: 'Booking not found' });
+    }
+    console.log("✅ Booking found:", booking._id);
+    res.json(booking);
+  } catch (err) {
+    console.error('❌ Server error:', err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+
+
 
 // DELETE a booking by ID
 router.delete('/:id', async (req, res) => {

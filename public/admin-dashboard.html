@@ -804,6 +804,7 @@
       </div>
     </div>
 
+
     <script src="admin-dashboard.js"></script>
     <script src="booking.js"></script>
     <script>
@@ -1023,6 +1024,34 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 </script>
+
+ <!-- View Booking Modal -->
+<div id="view-modal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center hidden z-50">
+  <div class="bg-white p-6 rounded-lg w-full max-w-xl shadow-lg overflow-y-auto max-h-[90vh]">
+    <h2 class="text-xl font-bold mb-4">Booking Details</h2>
+    <div class="space-y-2">
+      <p><strong>Name:</strong> <span id="view-name">-</span></p>
+      <p><strong>Phone:</strong> <span id="view-phone">-</span></p>
+      <p><strong>Room Type:</strong> <span id="view-room-type">-</span></p>
+      <p><strong>Room Count:</strong> <span id="view-room-count">-</span></p>
+      <p><strong>Price Per Night:</strong> <span id="view-price-per-night">-</span></p>
+      <p><strong>Check-in:</strong> <span id="view-checkin">-</span></p>
+      <p><strong>Check-out:</strong> <span id="view-checkout">-</span></p>
+      <p><strong>Stay Duration:</strong> <span id="view-duration">-</span></p>
+      <p><strong>Total Cost:</strong> <span id="view-total-cost">-</span></p>
+      <p><strong>Paid Amount:</strong> <span id="view-paid-amount">-</span></p>
+      <p><strong>Booking Date:</strong> <span id="view-booking-date">-</span></p>
+      <p><strong>Booking Time:</strong> <span id="view-booking-time">-</span></p>
+      <p><strong>Status:</strong> <span id="view-status">-</span></p>
+
+    </div>
+    <div class="text-right mt-6">
+      <button id="close-view-modal" class="px-4 py-2 bg-[#9DD49F] text-white rounded hover:bg-[#012305]">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
 
   </body>
 </html>
