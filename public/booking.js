@@ -44,9 +44,9 @@ row.innerHTML = `
     <button class="text-green-600 hover:text-[#012305] mr-3 view-btn" data-id="${booking._id}">
       <i class="fas fa-eye"></i>
     </button>
-    <button class="text-yellow-600 hover:text-yellow-900 mr-3 edit-btn" data-id="${booking._id}">
-      <i class="fas fa-edit"></i>
-    </button>
+    <button class="text-yellow-600 hover:text-yellow-900 mr-3 edit-btn" data-id="${booking._id}" onclick='openEditModal(${JSON.stringify(booking)})'>
+  <i class="fas fa-edit"></i>
+</button>
     <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${booking._id}">
       <i class="fas fa-trash"></i>
     </button>
@@ -169,4 +169,142 @@ document.addEventListener("click", function (e) {
   });
 
 
+//edit bookin details
+document.addEventListener("DOMContentLoaded", () => {
+  fetchBookings();
 
+  const editForm = document.getElementById("edit-booking-form");
+  const checkinInput = document.getElementById("edit-checkin");
+  const checkoutInput = document.getElementById("edit-checkout");
+  const priceInput = document.getElementById("edit-price-per-night");
+  const roomCountInput = document.getElementById("edit-room-count");
+
+  // Only checkout and room count should trigger recalculation
+  [checkinInput, checkoutInput, roomCountInput].forEach((input) => {
+  input.addEventListener("input", calculateEditCostAndDuration);
+});
+
+
+  editForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("edit-id").value;
+
+    const updatedBooking = {
+      name: document.getElementById("edit-name").value,
+      phone: document.getElementById("edit-phone").value,
+      roomType: document.getElementById("edit-room-type").value,
+      roomCount: parseInt(roomCountInput.value),
+      pricePerNight: parseFloat(priceInput.value),
+      checkin: checkinInput.value,
+      checkout: checkoutInput.value,
+      paidAmount: parseFloat(document.getElementById("edit-paid-amount").value),
+      paymentStatus: document.getElementById("edit-status").value,
+      stayDays: parseInt(document.getElementById("edit-duration").value),
+
+    };
+
+    try {
+      const res = await fetch(`/api/bookings/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedBooking),
+      });
+      if (!res.ok) throw new Error("Failed to update booking");
+
+      closeEditModal();
+      fetchBookings();
+      
+      loadBookings();
+    } catch (err) {
+      console.error(err);
+    }
+  });
+});
+
+function openEditModal(booking) {
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("edit-modal").classList.remove("hidden");
+
+  // Set values from booking
+  document.getElementById("edit-id").value = booking._id;
+  document.getElementById("edit-name").value = booking.name;
+  document.getElementById("edit-phone").value = booking.phone;
+  document.getElementById("edit-room-type").value = booking.roomType;
+  document.getElementById("edit-room-count").value = booking.roomCount;
+  document.getElementById("edit-price-per-night").value = booking.pricePerNight;
+  document.getElementById("edit-paid-amount").value = booking.paidAmount || 0;
+  document.getElementById("edit-status").value = booking.paymentStatus || "pending";
+  document.getElementById("edit-duration").value = booking.stayDays || 0;
+
+
+  // Convert check-in/out dates to yyyy-mm-dd (for date input fields)
+  const checkInDate = new Date(booking.checkin);
+  const checkOutDate = new Date(booking.checkout);
+
+  document.getElementById("edit-checkin").value = checkInDate.toISOString().split("T")[0];
+  document.getElementById("edit-checkout").value = checkOutDate.toISOString().split("T")[0];
+
+  // Set minimum dates
+  document.getElementById("edit-checkout").min = today;
+
+  // Call to calculate and display duration and total cost
+  calculateEditCostAndDuration();
+}
+
+
+function closeEditModal() {
+  document.getElementById("edit-modal").classList.add("hidden");
+}
+
+function calculateEditCostAndDuration() {
+  const checkInDate = new Date(document.getElementById("edit-checkin").value);
+  const checkOutDate = new Date(document.getElementById("edit-checkout").value);
+  const price = parseFloat(document.getElementById("edit-price-per-night").value) || 0;
+  const roomCount = parseInt(document.getElementById("edit-room-count").value) || 1;
+
+  if (!isNaN(checkInDate.getTime()) && !isNaN(checkOutDate.getTime()) && checkOutDate > checkInDate) {
+    const duration = Math.ceil((checkOutDate - checkInDate) / (1000 * 60 * 60 * 24));
+    const total = duration * price * roomCount;
+
+    document.getElementById("edit-duration").value = duration;
+    document.getElementById("edit-total-cost").value = total.toFixed(2);
+  } else {
+    document.getElementById("edit-duration").value = 0;
+    document.getElementById("edit-total-cost").value = 0;
+  }
+}
+
+async function fetchBookings() {
+  try {
+    const res = await fetch("/bookings");
+    const bookings = await res.json();
+    renderBookings(bookings);
+  } catch (err) {
+    console.error("Error fetching bookings:", err);
+  }
+}
+
+function renderBookings(bookings) {
+  const tableBody = document.getElementById("booking-table-body");
+  tableBody.innerHTML = "";
+
+  bookings.forEach((booking) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td class="border px-4 py-2">${booking.name}</td>
+      <td class="border px-4 py-2">${booking.phone}</td>
+      <td class="border px-4 py-2">${booking.roomType}</td>
+      <td class="border px-4 py-2">${booking.checkin}</td>
+      <td class="border px-4 py-2">${booking.checkout}</td>
+      <td class="border px-4 py-2">${booking.paymentStatus}</td>
+      <td class="border px-4 py-2">
+        <button class="text-yellow-600 hover:text-yellow-900 mr-3" onclick='openEditModal(${JSON.stringify(
+          booking
+        )})'>
+          <i class="fas fa-edit"></i>
+        </button>
+      </td>
+    `;
+    tableBody.appendChild(row);
+  });
+}

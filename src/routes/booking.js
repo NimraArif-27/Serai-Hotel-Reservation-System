@@ -67,6 +67,37 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+// PUT /api/bookings/:id - update booking
+router.put('/:id', async (req, res) => {
+  try {
+    const booking = await Booking.findById(req.params.id);
+    if (!booking) {
+      return res.status(404).json({ message: 'Booking not found' });
+    }
+
+    // Merge existing data with updated fields
+    const updatedData = {
+      ...booking.toObject(), // get existing values
+      ...req.body,           // overwrite with new values
+      paymentDetails: {
+        ...booking.paymentDetails,
+        ...req.body.paymentDetails
+      }
+    };
+
+    const updatedBooking = await Booking.findByIdAndUpdate(
+      req.params.id,
+      { $set: updatedData },
+      { new: true }
+    );
+
+    res.json(updatedBooking);
+  } catch (error) {
+    console.error("Update error:", error);
+    res.status(500).json({ error: 'Error updating booking' });
+  }
+});
+
 
 
 
