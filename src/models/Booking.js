@@ -23,8 +23,9 @@ const reservationSchema = new mongoose.Schema({
   createdAt: {
     type: Date,
     default: Date.now
-  }
-});
+  } 
+
+}, { timestamps: true });
 
 const Booking = mongoose.model('Booking', reservationSchema);
 

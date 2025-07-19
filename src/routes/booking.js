@@ -67,6 +67,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+
 // PUT /api/bookings/:id - update booking
 router.put('/:id', async (req, res) => {
   try {
