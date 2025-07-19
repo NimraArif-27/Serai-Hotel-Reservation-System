@@ -68,7 +68,7 @@
             </button>
             <button
               onclick="showSection('bookings')"
-              id="btn-bookings"
+              id="btn-bookings bookings-page"
               class="nav-btn w-full flex items-center space-x-2 px-4 py-3 text-white hover:bg-[#9DD49F] hover:text-[#012305] rounded"
             >
               <i class="fas fa-calendar-check"></i>
@@ -271,108 +271,27 @@
             </div>
 
             <!-- Recent Bookings Section -->
-             <!-- Recent Bookings and Occupancy Chart -->
-            <div class="grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-              <div class="bg-white p-6 rounded-lg shadow lg:col-span-2">
-                <div class="flex justify-between items-center mb-4">
-                  <h3 class="text-lg font-semibold text-gray-800">
-                    Recent Bookings
-                  </h3>
-                  <a href="#" class="text-sm text-[#012305] hover:underline"
-                    >View All</a
-                  >
-                </div>
-                <div class="overflow-x-auto">
-                  <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                      <tr>
-                        <th
-                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                        >
-                          Booking ID
-                        </th>
-                        <th
-                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                        >
-                          Guest
-                        </th>
-                        <th
-                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                        >
-                          Room
-                        </th>
-                        <th
-                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                        >
-                          Dates
-                        </th>
-                        <th
-                          class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                        >
-                          Status
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody
-                      class="bg-white divide-y divide-gray-200"
-                      id="recent-bookings"
-                    >
-                      <tr>
-                        <td class="px-6 py-4 whitespace-nowrap">BK-2023-001</td>
-                        <td class="px-6 py-4 whitespace-nowrap">John Doe</td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                          Deluxe Room (301)
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                          Dec 15 - Dec 18
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                          <span
-                            class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800"
-                            >Confirmed</span
-                          >
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="px-6 py-4 whitespace-nowrap">BK-2023-002</td>
-                        <td class="px-6 py-4 whitespace-nowrap">Jane Smith</td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                          Junior Suite (205)
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                          Dec 16 - Dec 20
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                          <span
-                            class="px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-800"
-                            >Pending</span
-                          >
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="px-6 py-4 whitespace-nowrap">BK-2023-003</td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                          Robert Johnson
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                          Presidential Suite (107)
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                          Dec 15 - Dec 17
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                          <span
-                            class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800"
-                            >Confirmed</span
-                          >
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+            <div class="bg-white p-4 rounded-lg shadow mt-6">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-gray-800">Recent Bookings</h3>
+                <a href="#" onclick="showSection('bookings')" id="view-all-bookings" class="text-sm text-green-600 hover:underline">View All</a>
               </div>
-            </div> 
-
+              <div class="overflow-x-auto">
+                <table class="min-w-full text-sm text-left">
+                  <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+                    <tr>
+                      <th class="px-6 py-3">Name</th>
+                      <th class="px-6 py-3">Room</th>
+                      <th class="px-6 py-3">Dates</th>
+                      <th class="px-6 py-3">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-bookings" class="bg-white divide-y divide-gray-200">
+                    <!-- JS will insert rows here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
 
@@ -1157,6 +1076,58 @@ document.addEventListener('DOMContentLoaded', () => {
     </form>
   </div>
 </div>
+
+
+
+<script>
+async function loadRecentBookings() {
+  try {
+    const res = await fetch('/api/bookings');
+    const all = await res.json();
+
+    // Sort by newest
+    all.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    const recent = all.slice(0, 5);
+
+    const tbody = document.getElementById('recent-bookings');
+    tbody.innerHTML = '';
+
+    recent.forEach(b => {
+      const checkin = new Date(b.checkin).toLocaleDateString();
+      const checkout = new Date(b.checkout).toLocaleDateString();
+      const statusClass =
+        b.paymentStatus === 'confirmed'
+          ? 'bg-green-100 text-green-800'
+          : b.paymentStatus === 'pending'
+          ? 'bg-yellow-100 text-yellow-800'
+          : 'bg-red-100 text-red-800';
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="px-6 py-4 whitespace-nowrap">${b.name}</td>
+        <td class="px-6 py-4 whitespace-nowrap">${b.roomType}</td>
+        <td class="px-6 py-4 whitespace-nowrap">${checkin} – ${checkout}</td>
+        <td class="px-6 py-4 whitespace-nowrap">
+          <span class="px-2 py-1 text-xs rounded-full ${statusClass}">
+            ${b.paymentStatus.charAt(0).toUpperCase() + b.paymentStatus.slice(1)}
+          </span>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  } catch (err) {
+    console.error('Error loading recent bookings:', err);
+  }
+}
+
+// Scroll to full booking section on "View All" click
+document.getElementById('view-all-bookings').addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('bookings-section').scrollIntoView({ behavior: 'smooth' });
+});
+
+loadRecentBookings();
+</script>
 
 
   </body>
