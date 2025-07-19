@@ -120,6 +120,36 @@ router.delete('/:id', async (req, res) => {
 });
 
 
+// PUT /api/bookings/:id/payment-status - update only paymentStatus field
+router.put('/:id/payment-status', async (req, res) => {
+  try {
+    const { paymentStatus } = req.body;
+    const { id } = req.params;
+
+    if (!paymentStatus) {
+      return res.status(400).json({ message: 'Missing paymentStatus in request' });
+    }
+
+    const updatedBooking = await Booking.findByIdAndUpdate(
+      id,
+      { paymentStatus },
+      { new: true }
+    );
+
+    if (!updatedBooking) {
+      return res.status(404).json({ message: 'Booking not found' });
+    }
+
+    res.status(200).json({
+      message: 'Payment status updated successfully',
+      booking: updatedBooking
+    });
+  } catch (error) {
+    console.error('Error updating payment status:', error);
+    res.status(500).json({ message: 'Server error while updating paymentStatus' });
+  }
+});
+
 
 module.exports = router;
 

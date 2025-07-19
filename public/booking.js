@@ -41,7 +41,7 @@ row.innerHTML = `
     ${booking.paymentStatus || "N/A"}
   </span></td>
   <td>
-    <button class="text-green-600 hover:text-[#012305] mr-3 view-btn" data-id="${booking._id}">
+    <button class="text-green-600 hover:text-green-900 mr-3 view-btn" data-id="${booking._id}">
       <i class="fas fa-eye"></i>
     </button>
     <button class="text-yellow-600 hover:text-yellow-900 mr-3 edit-btn" data-id="${booking._id}" onclick='openEditModal(${JSON.stringify(booking)})'>
@@ -51,6 +51,24 @@ row.innerHTML = `
       <i class="fas fa-trash"></i>
     </button>
   </td>
+  <td>
+  <button 
+    onclick="updateBookingPaymentStatus('${booking._id}', 'confirmed', this)" 
+    class="w-20 bg-[#4F7942] hover:bg-green-900 text-white text-xs px-2 py-1 rounded font-medium mr-2 transition">
+    Approve
+  </button>
+
+  <button 
+    onclick="updateBookingPaymentStatus('${booking._id}', 'cancelled', this)" 
+    class="w-20 bg-[#d14249] hover:bg-red-700 text-white text-xs px-2 py-1 rounded font-medium transition">
+    Reject
+  </button>
+</td>
+
+
+
+
+
 `;
 console.log("Booking Row ID:", booking._id);
 
@@ -143,7 +161,7 @@ document.getElementById("bookings-table-body").addEventListener("click", async (
     document.getElementById("view-booking-time").textContent = createdAt.toTimeString().split(' ')[0];
 
     // Payment status
-    document.getElementById("view-status").textContent = booking.paymentDetails?.paymentStatus || "Pending";
+    document.getElementById("view-status").textContent = booking.paymentStatus || "Pending";
 
 
     // Show the modal
@@ -308,3 +326,27 @@ function renderBookings(bookings) {
     tableBody.appendChild(row);
   });
 }
+
+function updateBookingPaymentStatus(bookingId, newStatus) {
+  fetch(`/api/bookings/${bookingId}/payment-status`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ paymentStatus: newStatus }),
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error("Failed to update booking");
+      return res.json();
+    })
+    .then((data) => {
+      console.log("Updated payment status:", data);
+      loadBookings(); // ✅ Refresh the bookings table
+    })
+    .catch((err) => {
+      console.error("Error updating payment status:", err);
+    });
+}
+
+
+
