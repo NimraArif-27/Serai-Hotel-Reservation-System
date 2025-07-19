@@ -362,131 +362,109 @@
             </div>
           </div>
           
-          <!-- Rooms Section -->
-          <div id="rooms-section" class="hidden">
-            <div class="flex justify-between items-center mb-6">
-              <h2 class="text-2xl font-bold text-gray-800">Rooms Management</h2>
-              <button
-                onclick="showAddRoomModal()"
-                class="bg-[#9DD49F] hover:bg-[#012305] text-[#012305] hover:text-white px-4 py-2 rounded-md flex items-center"
-              >
-                <i class="fas fa-plus mr-2"></i> Add Room
-              </button>
-            </div>
+          <!-- ✅ ROOMS SECTION -->
+<div id="rooms-section" class="hidden">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-gray-800">Rooms Management</h2>
+    <button onclick="showAddRoomModal()" class="bg-[#9DD49F] hover:bg-[#012305] text-[#012305] hover:text-white px-4 py-2 rounded-md flex items-center">
+      <i class="fas fa-plus mr-2"></i> Add Room
+    </button>
+  </div>
 
-            <!-- Room Types Table -->
-            <div class="bg-white p-6 rounded-lg shadow mb-6">
-              <h3 class="text-lg font-semibold text-gray-800 mb-4">
-                Room Types
-              </h3>
-              <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-                  <thead class="bg-gray-50">
-                    <tr>
-                      <th
-                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                      >
-                        Type
-                      </th>
-                      <th
-                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                      >
-                        Description
-                      </th>
-                      <th
-                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                      >
-                        Price
-                      </th>
-                      <th
-                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                      >
-                        Actions
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody class="bg-white divide-y divide-gray-200">
-                    <tr>
-                      <td class="px-6 py-4 whitespace-nowrap">Deluxe Suite</td>
-                      <td class="px-6 py-4">
-                        Spacious suite with king bed and city view
-                      </td>
-                      <td class="px-6 py-4 whitespace-nowrap">$299</td>
-                      <td class="px-6 py-4 whitespace-nowrap">
-                        <button
-                          class="text-yellow-600 hover:text-yellow-900 mr-3"
-                        >
-                          <i class="fas fa-edit"></i>
-                        </button>
-                        <button class="text-red-600 hover:text-red-900">
-                          <i class="fas fa-trash"></i>
-                        </button>
-                      </td>
-                    </tr>
-                    <!-- More room type rows -->
-                  </tbody>
-                </table>
-              </div>
-            </div>
+  <!-- ✅ Room Types Table -->
+  <div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-lg font-semibold text-gray-800 mb-4">Room Types</h3>
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price (USD)</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total Rooms</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200" id="roomTypesTableBody">
+          <!-- Dynamic rows added here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-            <!-- Rooms Table -->
-            <div class="bg-white p-6 rounded-lg shadow">
-              <h3 class="text-lg font-semibold text-gray-800 mb-4">
-                All Rooms
-              </h3>
-              <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-                  <thead class="bg-gray-50">
-                    <tr>
-                      <th
-                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                      >
-                        Room No.
-                      </th>
-                      <th
-                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                      >
-                        Type
-                      </th>
-                      <th
-                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                      >
-                        Status
-                      </th>
-                      <th
-                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                      >
-                        Actions
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody class="bg-white divide-y divide-gray-200">
-                    <tr>
-                      <td class="px-6 py-4 whitespace-nowrap">301</td>
-                      <td class="px-6 py-4 whitespace-nowrap">Deluxe Suite</td>
-                      <td class="px-6 py-4 whitespace-nowrap">
-                        <span
-                          class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800"
-                          >Available</span
-                        >
-                      </td>
-                      <td class="px-6 py-4 whitespace-nowrap">
-                        <button
-                          class="text-yellow-600 hover:text-yellow-900 mr-3"
-                        >
-                          <i class="fas fa-edit"></i>
-                        </button>
-                        <button class="text-red-600 hover:text-red-900">
-                          <i class="fas fa-trash"></i>
-                        </button>
-                      </td>
-                    </tr>
-                    <!-- More room rows -->
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+  <!-- ✅ All Rooms Table -->
+  <div class="bg-white p-6 rounded-lg shadow">
+    <h3 class="text-lg font-semibold text-gray-800 mb-4">All Rooms</h3>
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Room No.</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200" id="allRoomsTableBody">
+          <!-- Dynamic rows added here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ ADD ROOM MODAL -->
+<div id="addRoomModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex justify-center items-center">
+  <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl relative">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Add New Room</h2>
+    <form id="addRoomForm" enctype="multipart/form-data">
+      <!-- Room Type -->
+      <div class="mb-4">
+        <label class="block text-gray-700 font-semibold mb-2">Room Type</label>
+        <select id="roomType" name="type" required onchange="handleRoomTypeChange(this.value)" class="w-full border border-gray-300 rounded px-4 py-2">
+          <option value="">Select Room Type</option>
+          <option value="Deluxe Room">Deluxe Room</option>
+          <option value="Junior Suite">Junior Suite</option>
+          <option value="Presidential Suite">Presidential Suite</option>
+          <option value="Executive Suite">Executive Suite</option>
+          <option value="3 Bedroom Residence">3 Bedroom Residence</option>
+          <option value="4 Bedroom Residence">4 Bedroom Residence</option>
+        </select>
+      </div>
+
+      <!-- Room Price -->
+      <div class="mb-4">
+        <label class="block text-gray-700 font-semibold mb-2">Room Price (USD)</label>
+        <input type="number" name="price" min="1" required class="w-full border border-gray-300 rounded px-4 py-2" />
+      </div>
+
+      <!-- Image Upload -->
+      <div class="mb-4" id="imageUploadGroup">
+        <label class="block text-gray-700 font-semibold mb-2">Upload Room Image(s)</label>
+        <input type="file" id="roomImages" name="images" accept="image/*" required multiple class="w-full" />
+        <small class="text-gray-500 block mt-1" id="imageNote">Select one image</small>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-4 hidden" id="descriptionGroup">
+        <label class="block text-gray-700 font-semibold mb-2">Description</label>
+        <textarea name="description" rows="3" class="w-full border border-gray-300 rounded px-4 py-2"></textarea>
+      </div>
+
+      <!-- Total Rooms -->
+      <div class="mb-6">
+        <label class="block text-gray-700 font-semibold mb-2">Total Number of Rooms</label>
+        <input type="number" name="count" min="1" required class="w-full border border-gray-300 rounded px-4 py-2" />
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-end">
+        <button type="button" onclick="closeAddRoomModal()" class="mr-4 bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded">Cancel</button>
+        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">Add Room</button>
+      </div>
+    </form>
+  </div>
+</div>
 
           <!-- Contact Us Section -->
           <div id="contact-section" class="hidden">
@@ -1129,6 +1107,116 @@ document.getElementById('view-all-bookings').addEventListener('click', e => {
 loadRecentBookings();
 </script>
 
+
+<script>
+  let roomCount = 1;
+
+  function showAddRoomModal() {
+    document.getElementById("addRoomModal").classList.remove("hidden");
+  }
+
+  function closeAddRoomModal() {
+    document.getElementById("addRoomModal").classList.add("hidden");
+    document.getElementById("addRoomForm").reset();
+    document.getElementById("descriptionGroup").classList.add("hidden");
+    document.getElementById("roomImages").removeAttribute("multiple");
+    document.getElementById("imageNote").innerText = "Select one image";
+  }
+
+  function handleRoomTypeChange(type) {
+    const desc = document.getElementById("descriptionGroup");
+    const img = document.getElementById("roomImages");
+    const note = document.getElementById("imageNote");
+
+    if (type.includes("Residence")) {
+      desc.classList.remove("hidden");
+      img.setAttribute("multiple", true);
+      note.innerText = "Select up to 3 images";
+    } else {
+      desc.classList.add("hidden");
+      img.removeAttribute("multiple");
+      note.innerText = "Select one image";
+    }
+  }
+
+document.getElementById("addRoomForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const form = document.getElementById("addRoomForm");
+  const formData = new FormData(form);
+
+  const type = formData.get("type");
+  const isResidence = type.includes("Residence");
+  const endpoint = isResidence ? "/api/rooms/residence" : "/api/rooms/room";
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      body: formData,
+    });
+
+    let result;
+try {
+  result = await res.json();
+} catch (jsonErr) {
+  const text = await res.text();
+  console.error("Server error:", text);
+  alert("Server error");
+  return;
+}
+
+    alert(result.message || result.error);
+
+    if (res.ok) {
+      form.reset();
+      closeAddRoomModal();
+    }
+  } catch (err) {
+    console.error("Error:", err);
+    alert("Something went wrong");
+  }
+});
+
+
+  function toggleStatus(el) {
+    const isAvailable = el.classList.contains("bg-green-100");
+    el.classList.toggle("bg-green-100", !isAvailable);
+    el.classList.toggle("text-green-800", !isAvailable);
+    el.classList.toggle("bg-yellow-100", isAvailable);
+    el.classList.toggle("text-yellow-800", isAvailable);
+    el.textContent = isAvailable ? "Booked" : "Available";
+  }
+
+  function deleteRow(btn) {
+    const row = btn.closest("tr");
+    const bodyId = row.parentElement.id;
+
+    if (bodyId === "roomTypesTableBody") {
+      const type = row.children[0].textContent.trim();
+      document.querySelectorAll("#allRoomsTableBody tr").forEach((r) => {
+        if (r.children[1].textContent.trim() === type) r.remove();
+      });
+    }
+
+    if (bodyId === "allRoomsTableBody") {
+      const type = row.children[1].textContent.trim();
+      const roomTypesBody = document.getElementById("roomTypesTableBody");
+      Array.from(roomTypesBody.children).forEach((typeRow) => {
+        if (typeRow.children[0].textContent.trim() === type) {
+          const totalCell = typeRow.children[3];
+          let total = parseInt(totalCell.textContent) - 1;
+          if (total <= 0) {
+            typeRow.remove();
+          } else {
+            totalCell.textContent = total;
+          }
+        }
+      });
+    }
+
+    row.remove();
+  }
+  
+</script>
 
   </body>
 </html>

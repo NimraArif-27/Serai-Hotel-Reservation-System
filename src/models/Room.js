@@ -1,0 +1,13 @@
+const mongoose = require('mongoose');
+
+const roomSchema = new mongoose.Schema({
+  category: { type: String, enum: ['room', 'residence'] },
+  type: { type: String },
+  price: { type: Number},
+  count: { type: Number },
+  description: { type: String, default: '' },
+  images: { type: [String] }, // store image filenames
+  createdAt: { type: Date, default: Date.now }
+});
+
+module.exports = mongoose.model('Room', roomSchema);

@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const path = require('path');
 const bookingRoutes = require('./routes/booking');
 const feedbackRoutes = require('./routes/feedback');
+const roomRoutes = require('./routes/room'); 
 
 
 const app = express();
@@ -28,6 +29,9 @@ app.use('/api/feedback', feedbackRoutes);
 
 app.use(express.json());
 app.use('/api/bookings', bookingRoutes);
+
+app.use('/api/rooms', roomRoutes);
+
 
 
 // Start the server
