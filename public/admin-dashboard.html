@@ -39,6 +39,21 @@
       .form-input:focus {
         box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
       }
+      .description-cell {
+        max-width: 250px;
+        overflow: hidden;
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      .description-cell.expanded {
+        white-space: normal;
+      }
+
+      .full-text {
+        display: block;
+        margin-top: 0.5rem;
+      }
     </style>
   </head>
   <body class="bg-gray-100 font-sans">
@@ -765,6 +780,7 @@
   });
   </script>
 
+<!--Contact Admin Page-->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
   console.log("Contact JS Loaded!");
@@ -858,6 +874,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   </script>
 
+<!--Feedback Admin Page-->
   <script>
   // Define the function properly first
   async function loadFeedbacks() {
@@ -952,6 +969,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 </script>
 
+<!--Feedback Summary-->
 <script>
   async function loadFeedbackSummary() {
   try {
@@ -1099,7 +1117,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 
 
-//recent bookings on dashboard
+<!--recent bookings on dashboard-->
 <script>
 async function loadRecentBookings() {
   try {
@@ -1150,7 +1168,7 @@ document.getElementById('view-all-bookings').addEventListener('click', e => {
 loadRecentBookings();
 </script>
 
-//rooms store in db
+<!--rooms store in db-->
 <script>
   // Handle category change (room vs residence)
   document.getElementById("category").addEventListener("change", function () {
@@ -1284,10 +1302,10 @@ loadRecentBookings();
     row.remove();
   }
 </script>
-//show rooms on admin panel
+
+<!--show rooms on admin panel-->
 <script>
   //  show on admin table 
-
   document.addEventListener('DOMContentLoaded', () => {
   loadRooms();
 });
@@ -1307,7 +1325,17 @@ async function loadRooms() {
       const typeRow = `
         <tr data-id="${room._id}">
           <td class="px-6 py-4">${room.type}</td>
-          <td class="px-6 py-4">${room.description || '—'}</td>
+          <td class="px-6 py-4 description-cell cursor-pointer transition-all duration-300 ease-in-out">
+  <span class="short-text">
+    ${
+      room.description && room.description.split(' ').length > 10
+        ? room.description.split(' ').slice(0, 10).join(' ') + '...'
+        : (room.description || '—')
+    }
+  </span>
+  <span class="full-text hidden">${room.description || '—'}</span>
+</td>
+
           <td class="px-6 py-4">$${room.price}</td>
           <td class="px-6 py-4" id="count-${room._id}">${room.count}</td>
           <td class="px-6 py-4">
@@ -1465,6 +1493,24 @@ function attachDeleteListeners() {
   });
 }
 
+//show truncate description
+document.addEventListener("click", function (e) {
+  if (e.target.closest(".description-cell")) {
+    const cell = e.target.closest(".description-cell");
+    cell.classList.toggle("expanded");
+
+    const shortText = cell.querySelector(".short-text");
+    const fullText = cell.querySelector(".full-text");
+
+    if (cell.classList.contains("expanded")) {
+      shortText.classList.add("hidden");
+      fullText.classList.remove("hidden");
+    } else {
+      shortText.classList.remove("hidden");
+      fullText.classList.add("hidden");
+    }
+  }
+});
 
 </script>
 
