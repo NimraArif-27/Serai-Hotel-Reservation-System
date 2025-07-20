@@ -30,7 +30,7 @@ router.post('/', async (req, res) => {
     });
 
     await booking.save();
-    res.status(200).json({ message: 'Reservation saved to Booking collection' });
+    res.status(200).json({ message: 'Reservation sent for approval!' });
 
   } catch (err) {
     console.error('Error saving booking:', err);
