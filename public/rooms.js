@@ -490,3 +490,95 @@ document.querySelectorAll('input').forEach(input => {
     });
 });
 
+
+//dynamic rooms
+document.addEventListener("DOMContentLoaded", () => {
+  fetch('/api/rooms') // Replace with your actual GET route
+    .then(res => res.json())
+    .then(rooms => {
+      const container = document.getElementById('rooms-container');
+      container.innerHTML = ''; // Clear existing content
+
+      rooms
+        .filter(room => room.category === 'room') // Only show "rooms", not "residences"
+        .forEach(room => {
+          const roomType = room.type.toLowerCase().split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');// Capitalize initials
+          const price = room.price;
+          const image = `/uploads/${room.images[0]}`;
+
+
+
+          const card = document.createElement('div');
+          card.className = 'room-card';
+          card.setAttribute('onclick', `selectRoom('${roomType}', ${price})`);
+
+          card.innerHTML = `
+            <img src="${image}" alt="${roomType}">
+            <div class="room-details">
+              <h3>${roomType}</h3>
+              <p>Price: $${price} / night</p>
+            </div>
+          `;
+
+          container.appendChild(card);
+        });
+    })
+    .catch(err => console.error('Failed to load rooms:', err));
+});
+
+
+async function loadResidences() {
+  try {
+    const res = await fetch('/api/rooms');
+    const data = await res.json();
+
+    const residences = data.filter(r => r.category === 'residence');
+    const container = document.getElementById('residence-section');
+    container.innerHTML = ''; // Clear previous content
+
+    residences.forEach((residence, index) => {
+      const formattedType = residence.type
+        .replace(/-/g, ' ')
+        .split(' ')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+
+      // Image block
+      const imageBlock = `
+        <div class="residence-card cursor-pointer" onclick="selectRoom('${formattedType}', ${residence.price})">
+          <img src="/uploads/${residence.images[0]}" alt="Residence">
+          <img src="/uploads/${residence.images[1]}" alt="Residence">
+          <img src="/uploads/${residence.images[2]}" alt="Residence">
+        </div>
+      `;
+
+      // Details block
+      const detailsBlock = `
+        <div class="residence-card" onclick="selectRoom('${formattedType}', ${residence.price})">
+          <div class="residence-details">
+            <h3>${formattedType}</h3>
+            <p>${residence.description || 'No description available.'}</p>
+            <p>Price: $${residence.price} / night</p>
+          </div>
+        </div>
+      `;
+
+      const residenceHTML = `
+        <div class="residence-container">
+          ${index % 2 === 0 ? imageBlock + detailsBlock : detailsBlock + imageBlock}
+        </div>
+      `;
+
+      container.innerHTML += residenceHTML;
+    });
+
+  } catch (err) {
+    console.error('Error loading residences:', err);
+  }
+}
+
+loadResidences();
+
+
+
+

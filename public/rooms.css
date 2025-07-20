@@ -118,7 +118,7 @@ margin-top: 10px;
 text-align: center;
 font-size: 15px;
 }
-input:-webkit-autofill, textarea:-webkit-autofill{
+.auth-form input:-webkit-autofill, textarea:-webkit-autofill{
 box-shadow: 0 0 0 1000px #bfe6c0 inset !important; /* Or match your input background */
 -webkit-text-fill-color: #000 !important; /* Optional: text color */
 transition: background-color 5000s ease-in-out 0s;
@@ -379,7 +379,7 @@ body{
   height: 20px; /* Reserve space */
 }
 input:-webkit-autofill, textarea:-webkit-autofill{
-  box-shadow: 0 0 0 1000px #f7bc8183 inset !important; /* Or match your input background */
+  box-shadow: 0 0 0 1000px #e9b0766b inset !important; /* Or match your input background */
   -webkit-text-fill-color: #000 !important; /* Optional: text color */
   transition: background-color 5000s ease-in-out 0s;
 }
