@@ -73,4 +73,49 @@ router.post('/residence', upload.array('images', 3), async (req, res) => {
   }
 });
 
+// GET all rooms
+router.get('/', async (req, res) => {
+  try {
+    const rooms = await Room.find(); // This gets all rooms
+    res.json(rooms);
+  } catch (err) {
+    console.error('Failed to fetch rooms:', err);
+    res.status(500).json({ error: 'Failed to fetch rooms' });
+  }
+});
+
+// Decrease room count by 1
+router.patch('/decrease/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const room = await Room.findById(id);
+    if (!room) return res.status(404).json({ error: 'Room not found' });
+
+    if (room.count <= 0) {
+      return res.status(400).json({ error: 'No rooms left to remove' });
+    }
+
+    room.count -= 1;
+    await room.save();
+    res.json({ message: 'Count decreased', newCount: room.count });
+  } catch (err) {
+    console.error('Count update error:', err);
+    res.status(500).json({ error: 'Failed to update count' });
+  }
+});
+
+
+// DELETE a room by ID
+router.delete('/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    await Room.findByIdAndDelete(id);
+    res.json({ message: 'Room deleted successfully' });
+  } catch (err) {
+    console.error('Delete error:', err);
+    res.status(500).json({ error: 'Failed to delete room' });
+  }
+});
+
+
 module.exports = router;

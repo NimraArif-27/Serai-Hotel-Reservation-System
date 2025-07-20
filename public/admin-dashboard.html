@@ -1123,31 +1123,44 @@ loadRecentBookings();
 
 
 <script>
+  // Handle category change (room vs residence)
+  document.getElementById("category").addEventListener("change", function () {
+    const selectedCategory = this.value;
+    const typeSelect = document.getElementById("type");
+    const options = typeSelect.querySelectorAll("option");
 
-document.getElementById("category").addEventListener("change", function () {
-  const selectedCategory = this.value;
-  const typeSelect = document.getElementById("type");
-  const options = typeSelect.querySelectorAll("option");
+    // Filter types by category (room/residence)
+    options.forEach((option) => {
+      const category = option.getAttribute("data-category");
+      if (!category || selectedCategory === "") {
+        option.style.display = "";
+      } else if (category === selectedCategory) {
+        option.style.display = "block";
+      } else {
+        option.style.display = "none";
+      }
+    });
 
-  options.forEach((option) => {
-    const category = option.getAttribute("data-category");
+    // Reset type select
+    typeSelect.value = "";
 
-    if (!category || selectedCategory === "") {
-      option.style.display = "";
-    } else if (category === selectedCategory) {
-      option.style.display = "block";
+    // Update description & image fields
+    const desc = document.getElementById("descriptionGroup");
+    const img = document.getElementById("roomImages");
+    const note = document.getElementById("imageNote");
+
+    if (selectedCategory === "residence") {
+      desc.classList.remove("hidden");
+      img.setAttribute("multiple", true);
+      note.innerText = "Select up to 3 images";
     } else {
-      option.style.display = "none";
+      desc.classList.add("hidden");
+      img.removeAttribute("multiple");
+      note.innerText = "Select one image";
     }
   });
 
-  // Reset type select value
-  typeSelect.value = "";
-});
-
-
-  let roomCount = 1;
-
+  // Open and close modal
   function showAddRoomModal() {
     document.getElementById("addRoomModal").classList.remove("hidden");
   }
@@ -1158,62 +1171,50 @@ document.getElementById("category").addEventListener("change", function () {
     document.getElementById("descriptionGroup").classList.add("hidden");
     document.getElementById("roomImages").removeAttribute("multiple");
     document.getElementById("imageNote").innerText = "Select one image";
+
+    // Reset type dropdown visibility
+    const options = document.querySelectorAll('#type option[data-category]');
+    options.forEach(opt => opt.style.display = "");
   }
 
-  function handleRoomTypeChange(type) {
-    const desc = document.getElementById("descriptionGroup");
-    const img = document.getElementById("roomImages");
-    const note = document.getElementById("imageNote");
+  // Handle form submission
+  document.getElementById("addRoomForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const form = document.getElementById("addRoomForm");
+    const formData = new FormData(form);
 
-    if (type.includes("Residence")) {
-      desc.classList.remove("hidden");
-      img.setAttribute("multiple", true);
-      note.innerText = "Select up to 3 images";
-    } else {
-      desc.classList.add("hidden");
-      img.removeAttribute("multiple");
-      note.innerText = "Select one image";
+    const category = formData.get("category");
+    const endpoint = category === "residence" ? "/api/rooms/residence" : "/api/rooms/room";
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        body: formData,
+      });
+
+      let result;
+      try {
+        result = await res.json();
+      } catch (jsonErr) {
+        const text = await res.text();
+        console.error("Server error:", text);
+        alert("Server error");
+        return;
+      }
+
+      alert(result.message || result.error);
+
+      if (res.ok) {
+        form.reset();
+        closeAddRoomModal();
+      }
+    } catch (err) {
+      console.error("Error:", err);
+      alert("Something went wrong");
     }
-  }
+  });
 
-document.getElementById("addRoomForm").addEventListener("submit", async function (e) {
-  e.preventDefault();
-  const form = document.getElementById("addRoomForm");
-  const formData = new FormData(form);
-
-  const type = formData.get("type");
-  const isResidence = type.includes("Residence");
-  const endpoint = isResidence ? "/api/rooms/residence" : "/api/rooms/room";
-
-  try {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      body: formData,
-    });
-
-    let result;
-try {
-  result = await res.json();
-} catch (jsonErr) {
-  const text = await res.text();
-  console.error("Server error:", text);
-  alert("Server error");
-  return;
-}
-
-    alert(result.message || result.error);
-
-    if (res.ok) {
-      form.reset();
-      closeAddRoomModal();
-    }
-  } catch (err) {
-    console.error("Error:", err);
-    alert("Something went wrong");
-  }
-});
-
-
+  // Toggle availability UI
   function toggleStatus(el) {
     const isAvailable = el.classList.contains("bg-green-100");
     el.classList.toggle("bg-green-100", !isAvailable);
@@ -1223,6 +1224,7 @@ try {
     el.textContent = isAvailable ? "Booked" : "Available";
   }
 
+  // Delete row (with table sync)
   function deleteRow(btn) {
     const row = btn.closest("tr");
     const bodyId = row.parentElement.id;
@@ -1252,7 +1254,137 @@ try {
 
     row.remove();
   }
-  
+</script>
+
+
+
+<script>
+  //  show on admin table 
+
+  document.addEventListener('DOMContentLoaded', () => {
+  loadRooms();
+});
+
+async function loadRooms() {
+  try {
+    const res = await fetch('/api/rooms');
+    const rooms = await res.json();
+
+    const roomTypesTableBody = document.getElementById('roomTypesTableBody');
+    const allRoomsTableBody = document.getElementById('allRoomsTableBody');
+    roomTypesTableBody.innerHTML = '';
+    allRoomsTableBody.innerHTML = '';
+
+    rooms.forEach((room, index) => {
+      // Room Types Table
+      const typeRow = `
+        <tr data-id="${room._id}">
+          <td class="px-6 py-4">${room.type}</td>
+          <td class="px-6 py-4">${room.description || '—'}</td>
+          <td class="px-6 py-4">$${room.price}</td>
+          <td class="px-6 py-4" id="count-${room._id}">${room.count}</td>
+          <td class="px-6 py-4">
+            <button class="text-yellow-600 hover:text-yellow-900 mr-3 edit-btn" data-id="${room._id}">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${room._id}" data-full-delete="true">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+      roomTypesTableBody.insertAdjacentHTML('beforeend', typeRow);
+
+      // All Rooms Table – Add N rows where N = count
+      for (let i = 0; i < room.count; i++) {
+        const allRoomRow = `
+          <tr data-id="${room._id}" data-instance="${i}">
+            <td class="px-6 py-4">${i + 1}</td>
+            <td class="px-6 py-4">${room.type}</td>
+            <td class="px-6 py-4">${room.status || 'available'}</td>
+            <td class="px-6 py-4">
+              <button class="text-yellow-600 hover:text-yellow-900 mr-3 edit-btn" data-id="${room._id}" data-instance="${i}">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${room._id}" data-instance="${i}">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+        allRoomsTableBody.insertAdjacentHTML('beforeend', allRoomRow);
+      }
+    });
+
+    attachDeleteListeners();
+
+  } catch (error) {
+    console.error('Error loading rooms:', error);
+  }
+}
+
+
+function attachDeleteListeners() {
+  document.querySelectorAll('.delete-btn').forEach(button => {
+    button.addEventListener('click', async () => {
+      const id = button.dataset.id;
+      const isFullDelete = button.dataset.fullDelete === 'true';
+      const instance = button.dataset.instance;
+
+      const confirmed = confirm(isFullDelete
+        ? 'Delete this room type and all its instances?'
+        : 'Delete this room instance?'
+      );
+      if (!confirmed) return;
+
+      if (isFullDelete) {
+        // DELETE full room from DB
+        try {
+          const res = await fetch(`/api/rooms/${id}`, {
+            method: 'DELETE'
+          });
+
+          if (res.ok) {
+            document.querySelectorAll(`tr[data-id="${id}"]`).forEach(row => row.remove());
+          } else {
+            alert('Failed to delete room');
+          }
+        } catch (err) {
+          console.error('Error deleting room:', err);
+        }
+      } else {
+        // Decrease count by 1 (update)
+        try {
+          const res = await fetch(`/api/rooms/decrease/${id}`, {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (res.ok) {
+            // Remove one instance from All Rooms Table
+            button.closest('tr').remove();
+
+            // Update count in Room Types Table
+            const countCell = document.getElementById(`count-${id}`);
+            const newCount = parseInt(countCell.textContent) - 1;
+            countCell.textContent = newCount;
+
+            // Optional: If newCount is 0, remove the full row
+            if (newCount <= 0) {
+              document.querySelector(`tr[data-id="${id}"]`).remove();
+            }
+          } else {
+            alert('Failed to update count');
+          }
+        } catch (err) {
+          console.error('Error updating count:', err);
+        }
+      }
+    });
+  });
+}
 </script>
 
   </body>
