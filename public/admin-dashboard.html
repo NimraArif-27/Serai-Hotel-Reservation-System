@@ -217,6 +217,7 @@
                   </div>
                 </div>
               </div>
+
               <div
                 class="dashboard-card bg-white p-6 rounded-lg shadow hover:shadow-md"
               >
@@ -239,6 +240,7 @@
                   </div>
                 </div>
               </div>
+
               <div
                 class="dashboard-card bg-white p-6 rounded-lg shadow hover:shadow-md"
               >
@@ -261,6 +263,7 @@
                   </div>
                 </div>
               </div>
+
               <div
                 class="dashboard-card bg-white p-6 rounded-lg shadow hover:shadow-md"
               >
@@ -1136,6 +1139,33 @@ fetch('/api/rooms/count/only-rooms')
     .catch((err) => {
       console.error('Failed to fetch total residences:', err);
     });
+
+    //todays booking
+    function fetchTodaysBookings() {
+  fetch('/api/bookings/count/today') // adjust path if needed
+    .then((res) => res.json())
+    .then((data) => {
+      document.getElementById('today-bookings').textContent = data.count || 0;
+    })
+    .catch((err) => {
+      console.error('Error fetching today’s bookings:', err);
+    });
+}
+fetchTodaysBookings(); // Call on page load
+//todays revenue
+function fetchTodaysRevenue() {
+  fetch('/api/bookings/revenue/today') // Adjust if your route is different
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('today-revenue').textContent = `$${data.revenue || 0}`;
+    })
+    .catch(err => {
+      console.error('Error fetching today’s revenue:', err);
+    });
+}
+
+fetchTodaysRevenue(); // Call on page load
+
 
 
 async function loadRecentBookings() {

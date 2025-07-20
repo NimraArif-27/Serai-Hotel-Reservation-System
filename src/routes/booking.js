@@ -48,6 +48,50 @@ router.get('/', async (req, res) => {
     res.status(500).json({ message: 'Server error while fetching bookings' });
   }
 });
+// Get count of bookings created today
+router.get('/count/today', async (req, res) => {
+  try {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+
+    const end = new Date();
+    end.setHours(23, 59, 59, 999);
+
+    const todaysBookings = await Booking.find({
+      createdAt: { $gte: start, $lte: end }
+    });
+
+    res.json({ count: todaysBookings.length });
+  } catch (err) {
+    console.error('Error counting today’s bookings:', err);
+    res.status(500).json({ error: 'Failed to count today’s bookings' });
+  }
+});
+// GET today's revenue from confirmed bookings
+router.get('/revenue/today', async (req, res) => {
+  try {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+
+    const end = new Date();
+    end.setHours(23, 59, 59, 999);
+
+    const todaysConfirmedBookings = await Booking.find({
+      createdAt: { $gte: start, $lte: end },
+      paymentStatus: 'confirmed'
+    });
+
+    const totalRevenue = todaysConfirmedBookings.reduce((sum, booking) => {
+      return sum + (booking.totalCost || 0);
+    }, 0);
+
+    res.json({ revenue: totalRevenue });
+  } catch (err) {
+    console.error('Error fetching today’s revenue:', err);
+    res.status(500).json({ error: 'Failed to fetch revenue' });
+  }
+});
+
 
 // Get a single booking by ID
 // routes/booking.js
