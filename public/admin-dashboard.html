@@ -1375,25 +1375,25 @@ async function loadRooms() {
         <tr data-id="${room._id}">
           <td class="px-6 py-4">${room.type}</td>
           <td class="px-6 py-4 description-cell cursor-pointer transition-all duration-300 ease-in-out">
-  <span class="short-text">
-    ${
-      room.description && room.description.split(' ').length > 10
-        ? room.description.split(' ').slice(0, 10).join(' ') + '...'
-        : (room.description || '—')
-    }
-  </span>
-  <span class="full-text hidden">${room.description || '—'}</span>
-</td>
+            <span class="short-text">
+              ${
+                 room.description && room.description.split(' ').length > 10
+                 ? room.description.split(' ').slice(0, 10).join(' ') + '...'
+                 : (room.description || '—')
+                }
+            </span>
+            <span class="full-text hidden">${room.description || '—'}</span>
+          </td>
 
           <td class="px-6 py-4">$${room.price}</td>
           <td class="px-6 py-4" id="count-${room._id}">${room.count}</td>
           <td class="px-6 py-4">
             <button class="text-yellow-600 hover:text-yellow-900 mr-3 edit-btn" 
-  data-id="${room._id}" 
-  data-price="${room.price}" 
-  data-count="${room.count}">
-  <i class="fas fa-edit"></i>
-</button>
+              data-id="${room._id}" 
+              data-price="${room.price}" 
+              data-count="${room.count}">
+              <i class="fas fa-edit"></i>
+            </button>
             <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${room._id}" data-full-delete="true">
               <i class="fas fa-trash"></i>
             </button>
@@ -1416,6 +1416,9 @@ async function loadRooms() {
               </span>
             </td>
             <td class="px-6 py-4">
+              <button class="text-green-600 hover:text-green-900 mr-3 view-btn">
+                <i class="fas fa-eye"></i>
+              </button>
               <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${room._id}" data-instance="${i}">
                 <i class="fas fa-trash"></i>
               </button>
