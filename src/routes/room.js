@@ -84,6 +84,29 @@ router.get('/', async (req, res) => {
   }
 });
 
+// Route: PUT /api/rooms/:id (Edit only price and count)
+router.put('/:id', async (req, res) => {
+  try {
+    const { price, count } = req.body;
+
+    const updatedRoom = await Room.findByIdAndUpdate(
+      req.params.id,
+      { price, count },
+      { new: true }
+    );
+
+    if (!updatedRoom) {
+      return res.status(404).json({ error: 'Room not found' });
+    }
+
+    res.json(updatedRoom);
+  } catch (err) {
+    console.error('Update error:', err);
+    res.status(500).json({ error: 'Failed to update room' });
+  }
+});
+
+
 // Decrease room count by 1
 router.patch('/decrease/:id', async (req, res) => {
   try {

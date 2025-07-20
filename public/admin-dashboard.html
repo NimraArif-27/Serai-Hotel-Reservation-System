@@ -480,6 +480,35 @@
   </div>
 </div>
 
+<!-- Edit Room Modal -->
+<div id="editRoomModal" class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center hidden z-50">
+  <div class="bg-white p-6 rounded-lg w-full max-w-md">
+    <h2 class="text-xl font-bold mb-4">Edit Room</h2>
+    <form id="editRoomForm">
+      <input type="hidden" id="editRoomId" name="id" />
+
+      <div class="mb-4">
+        <label class="block text-gray-700">Price (USD)</label>
+        <input type="number" name="price" id="editRoomPrice" required class="w-full p-2 border border-gray-300 rounded" />
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-gray-700">Total Rooms</label>
+        <input type="number" name="count" id="editRoomCount" required class="w-full p-2 border border-gray-300 rounded" />
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="document.getElementById('editRoomModal').classList.add('hidden')" class="bg-gray-300 text-gray-700 px-4 py-2 rounded">Cancel</button>
+        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Update</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+
+
           <!-- Contact Us Section -->
           <div id="contact-section" class="hidden">
             <div class="bg-white p-6 rounded-lg shadow">
@@ -1070,7 +1099,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 
 
-
+//recent bookings on dashboard
 <script>
 async function loadRecentBookings() {
   try {
@@ -1121,7 +1150,7 @@ document.getElementById('view-all-bookings').addEventListener('click', e => {
 loadRecentBookings();
 </script>
 
-
+//rooms store in db
 <script>
   // Handle category change (room vs residence)
   document.getElementById("category").addEventListener("change", function () {
@@ -1255,9 +1284,7 @@ loadRecentBookings();
     row.remove();
   }
 </script>
-
-
-
+//show rooms on admin panel
 <script>
   //  show on admin table 
 
@@ -1284,9 +1311,12 @@ async function loadRooms() {
           <td class="px-6 py-4">$${room.price}</td>
           <td class="px-6 py-4" id="count-${room._id}">${room.count}</td>
           <td class="px-6 py-4">
-            <button class="text-yellow-600 hover:text-yellow-900 mr-3 edit-btn" data-id="${room._id}">
-              <i class="fas fa-edit"></i>
-            </button>
+            <button class="text-yellow-600 hover:text-yellow-900 mr-3 edit-btn" 
+  data-id="${room._id}" 
+  data-price="${room.price}" 
+  data-count="${room.count}">
+  <i class="fas fa-edit"></i>
+</button>
             <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${room._id}" data-full-delete="true">
               <i class="fas fa-trash"></i>
             </button>
@@ -1303,9 +1333,6 @@ async function loadRooms() {
             <td class="px-6 py-4">${room.type}</td>
             <td class="px-6 py-4">${room.status || 'available'}</td>
             <td class="px-6 py-4">
-              <button class="text-yellow-600 hover:text-yellow-900 mr-3 edit-btn" data-id="${room._id}" data-instance="${i}">
-                <i class="fas fa-edit"></i>
-              </button>
               <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${room._id}" data-instance="${i}">
                 <i class="fas fa-trash"></i>
               </button>
@@ -1321,7 +1348,53 @@ async function loadRooms() {
   } catch (error) {
     console.error('Error loading rooms:', error);
   }
+
+  document.getElementById('roomTypesTableBody').addEventListener('click', function (e) {
+  const btn = e.target.closest('.edit-btn');
+  if (!btn) return;
+
+  const roomId = btn.dataset.id;
+  const price = btn.dataset.price;
+  const count = btn.dataset.count;
+
+  // Fill modal form
+  document.getElementById('editRoomId').value = roomId;
+  document.getElementById('editRoomPrice').value = price;
+  document.getElementById('editRoomCount').value = count;
+
+  // Show modal
+  document.getElementById('editRoomModal').classList.remove('hidden');
+});
+
 }
+
+document.getElementById('editRoomForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+
+  const id = document.getElementById('editRoomId').value;
+  const price = document.getElementById('editRoomPrice').value;
+  const count = document.getElementById('editRoomCount').value;
+
+  try {
+    const res = await fetch(`/api/rooms/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ price, count }),
+    });
+
+    if (res.ok) {
+      alert('Room updated successfully!');
+      document.getElementById('editRoomModal').classList.add('hidden');
+      loadRooms();
+    } else {
+      alert('Update failed!');
+    }
+  } catch (err) {
+    console.error('Update error:', err);
+  }
+});
 
 
 function attachDeleteListeners() {
@@ -1385,6 +1458,8 @@ function attachDeleteListeners() {
     });
   });
 }
+
+
 </script>
 
   </body>
