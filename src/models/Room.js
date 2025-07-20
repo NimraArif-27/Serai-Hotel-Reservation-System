@@ -7,6 +7,11 @@ const roomSchema = new mongoose.Schema({
   count: { type: Number },
   description: { type: String, default: '' },
   images: { type: [String] }, // store image filenames
+  status: {
+  type: String,
+  default: 'available',
+  enum: ['available', 'booked']
+},
   createdAt: { type: Date, default: Date.now }
 });
 

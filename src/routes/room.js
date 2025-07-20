@@ -33,6 +33,7 @@ router.post('/room', upload.single('images'), async (req, res) => {
       type,
       price,
       count,
+      status: req.body.status || 'available' ,
       images: [imageFilename]
     });
 
@@ -60,6 +61,7 @@ router.post('/residence', upload.array('images', 3), async (req, res) => {
       type,
       price,
       count,
+      status: req.body.status || 'available' ,
       description,
       images: imageFilenames
     });
