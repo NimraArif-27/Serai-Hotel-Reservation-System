@@ -1331,7 +1331,13 @@ async function loadRooms() {
           <tr data-id="${room._id}" data-instance="${i}">
             <td class="px-6 py-4">${i + 1}</td>
             <td class="px-6 py-4">${room.type}</td>
-            <td class="px-6 py-4">${room.status || 'available'}</td>
+            <td class="px-6 py-4">
+              <span class="${(room.status || 'available') === 'available'
+                ? 'bg-yellow-100 text-yellow-600 rounded-full px-3 py-1 text-xs font-medium'
+                : 'bg-green-100 text-green-600 rounded-full px-3 py-1 text-xs font-medium'}">
+                ${room.status || 'available'}
+              </span>
+            </td>
             <td class="px-6 py-4">
               <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${room._id}" data-instance="${i}">
                 <i class="fas fa-trash"></i>
