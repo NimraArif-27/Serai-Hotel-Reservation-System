@@ -83,6 +83,33 @@ router.get('/', async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch rooms' });
   }
 });
+//route for get room count
+// Route: GET /api/rooms/count-only-rooms
+router.get('/count/only-rooms', async (req, res) => {
+  try {
+    const rooms = await Room.find({ category: 'room' });
+    const totalRoomCount = rooms.reduce((sum, room) => sum + (room.count || 0), 0);
+    res.json({ totalRooms: totalRoomCount });
+  } catch (err) {
+    console.error('Error counting total rooms:', err);
+    res.status(500).json({ error: 'Failed to count rooms' });
+  }
+});
+// Route: Get total count of residences
+router.get('/count/only-residences', async (req, res) => {
+  try {
+    const residences = await Room.find({ category: 'residence' });
+    const totalResidenceCount = residences.reduce((sum, r) => sum + (r.count || 0), 0);
+    res.json({ totalResidences: totalResidenceCount });
+  } catch (err) {
+    console.error('Error counting residences:', err);
+    res.status(500).json({ error: 'Failed to count residences' });
+  }
+});
+
+
+
+
 
 // Route: PUT /api/rooms/:id (Edit only price and count)
 router.put('/:id', async (req, res) => {
