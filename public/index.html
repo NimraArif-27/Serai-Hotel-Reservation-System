@@ -60,6 +60,51 @@
         <!-- <div class="hero-text">
             <p>A hushed haven of refined whispers, where soft light dances on gentle textures and beauty rests in every delicate detail—an invitation to unwind in understated luxury and timeless</p>
         </div> -->
+
+        <div class="availability-bar">
+            <form class="availability-form" id="availabilityForm">
+              
+              <!-- Room Type -->
+              <div class="form-group">
+                <label for="roomType">Room Type</label>
+                <select id="roomType" name="roomType" required>
+                  <option value="">-- Select --</option>
+                  <option value="Single">Deluxe Room</option>
+                  <option value="Double">Junior Suite</option>
+                  <option value="Deluxe">Presidential Suite</option>
+                  <option value="Suite">Executive Suite</option>
+                  <option value="Suite">3-Bedroom Residence</option>
+                  <option value="Suite">4-Bedroom Residence</option>
+
+                </select>
+              </div>
+          
+              <!-- Room Count -->
+              <div class="form-group">
+                <label for="roomCount">Rooms</label>
+                <input type="number" id="roomCount" name="roomCount" min="1" max="10" value="1" required />
+              </div>
+          
+              <!-- Check-in -->
+              <div class="form-group">
+                <label for="checkin">Check-in</label>
+                <input type="date" id="checkin" name="checkin" required />
+              </div>
+          
+              <!-- Check-out -->
+              <div class="form-group">
+                <label for="checkout">Check-out</label>
+                <input type="date" id="checkout" name="checkout" required />
+              </div>
+          
+              <!-- Submit -->
+              <div class="form-group">
+                <button type="submit" id="submitBtn" disabled>Check Availability</button>
+              </div>
+              
+            </form>
+          </div>
+          
         <div class="history">
             <div class="history-text">
                 History of the Hotel
@@ -153,5 +198,19 @@
     </footer>
 
     <script src="index.js"></script>
+    <!-- JavaScript: Prevent past dates -->
+  <script>
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('checkin').setAttribute('min', today);
+    document.getElementById('checkout').setAttribute('min', today);
+
+    const form = document.getElementById('availabilityForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('input', () => {
+    const isValid = form.checkValidity();
+    submitBtn.disabled = !isValid;
+  });
+  </script>
 </body>
 </html>
