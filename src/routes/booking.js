@@ -93,7 +93,7 @@ router.get('/revenue/today', async (req, res) => {
 });
 
 // GET bookings by room type
-app.get('/api/bookings/by-room-type', async (req, res) => {
+router.get('/api/bookings/by-room-type', async (req, res) => {
   const { type } = req.query;
   try {
     const bookings = await Booking.find({ roomType: type }).sort({ checkin: 1 });
@@ -177,7 +177,6 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
-
 // PUT /api/bookings/:id/payment-status - update only paymentStatus field
 router.put('/:id/payment-status', async (req, res) => {
   try {
@@ -210,4 +209,6 @@ router.put('/:id/payment-status', async (req, res) => {
 
 
 module.exports = router;
+
+
 
