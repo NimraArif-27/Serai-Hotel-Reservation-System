@@ -78,6 +78,7 @@ loginForm.addEventListener('submit', function (e) {
         if (email.value === validEmail && password.value === validPassword) {
             loginForm.reset();
             window.open("admin-dashboard.html", "_blank");
+            location.reload(); 
         } else {
             accessError.textContent = "You are restricted from accessing the admin dashboard.";
         }
