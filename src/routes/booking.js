@@ -93,7 +93,7 @@ router.get('/revenue/today', async (req, res) => {
 });
 
 // GET bookings by room type
-app.get('/api/bookings/by-room-type', async (req, res) => {
+router.get('/api/bookings/by-room-type', async (req, res) => {
   const { type } = req.query;
   try {
     const bookings = await Booking.find({ roomType: type }).sort({ checkin: 1 });
