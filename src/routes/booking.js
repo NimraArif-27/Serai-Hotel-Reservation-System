@@ -92,6 +92,19 @@ router.get('/revenue/today', async (req, res) => {
   }
 });
 
+// GET bookings by room type
+app.get('/api/bookings/by-room-type', async (req, res) => {
+  const { type } = req.query;
+  try {
+    const bookings = await Booking.find({ roomType: type }).sort({ checkin: 1 });
+    res.json(bookings);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Error fetching bookings' });
+  }
+});
+
+
 
 // Get a single booking by ID
 // routes/booking.js
