@@ -423,9 +423,11 @@
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
           </tr>
         </thead>
-        <tbody class="bg-white divide-y divide-gray-200" id="allRoomsTableBody">
+        <div id="roomsSection">
+          <tbody class="bg-white divide-y divide-gray-200" id="allRoomsTableBody">
           <!-- Dynamic rows added here -->
         </tbody>
+        </div>
       </table>
     </div>
   </div>
@@ -1463,7 +1465,7 @@ async function loadRooms() {
         </span>
       </td>
       <td class="px-6 py-4">
-        <button class="text-green-600 hover:text-green-900 mr-3 view-btn">
+        <button class="text-green-600 hover:text-green-900 mr-3 view-room-btn">
           <i class="fas fa-eye"></i>
         </button>
         <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${room._id}" data-instance="${i}">
@@ -1595,46 +1597,49 @@ function attachDeleteListeners() {
 
 
 }
-//view close
+//Rooms view close
 function closeRoomModal() {
   document.getElementById('roomInfoModal').classList.add('hidden');
 }
+//Rooms View Function
+if (document.getElementById('roomsSection')) {
+  document.addEventListener('click', async function (e) {
+    if (e.target.closest('.view-room-btn')) {
+      const row = e.target.closest('tr');
+      const roomType = row.dataset.type;
+      const status = row.dataset.status;
 
-document.addEventListener('click', async function (e) {
-  if (e.target.closest('.view-btn')) {
-    const row = e.target.closest('tr');
-    const roomType = row.dataset.type;
-    const status = row.dataset.status;
+      // Show status
+      document.getElementById('modalStatus').textContent = status;
 
-    // Show status
-    document.getElementById('modalStatus').textContent = status;
+      // If booked, fetch check-in/out
+      if (status === 'booked') {
+        try {
+          const res = await fetch(`/api/bookings/by-room-type?type=${encodeURIComponent(roomType)}`);
+          const bookings = await res.json();
 
-    // If booked, fetch check-in/out
-    if (status === 'booked') {
-      try {
-        const res = await fetch(`/api/bookings/by-room-type?type=${encodeURIComponent(roomType)}`);
-        const bookings = await res.json();
-
-        if (bookings.length > 0) {
-          const latest = bookings[bookings.length - 1]; // Last booking
-          document.getElementById('bookingDates').classList.remove('hidden');
-          document.getElementById('modalCheckin').textContent = new Date(latest.checkin).toLocaleDateString();
-          document.getElementById('modalCheckout').textContent = new Date(latest.checkout).toLocaleDateString();
-        } else {
+          if (bookings.length > 0) {
+            const latest = bookings[bookings.length - 1]; // Last booking
+            document.getElementById('bookingDates').classList.remove('hidden');
+            document.getElementById('modalCheckin').textContent = new Date(latest.checkin).toLocaleDateString();
+            document.getElementById('modalCheckout').textContent = new Date(latest.checkout).toLocaleDateString();
+          } else {
+            document.getElementById('bookingDates').classList.add('hidden');
+          }
+        } catch (err) {
+          console.error(err);
           document.getElementById('bookingDates').classList.add('hidden');
         }
-      } catch (err) {
-        console.error(err);
+      } else {
         document.getElementById('bookingDates').classList.add('hidden');
       }
-    } else {
-      document.getElementById('bookingDates').classList.add('hidden');
-    }
 
-    // Show modal
-    document.getElementById('roomInfoModal').classList.remove('hidden');
-  }
-});
+      // Show modal
+      document.getElementById('roomInfoModal').classList.remove('hidden');
+    }
+  });
+}
+
 
 //show truncate description
 document.addEventListener("click", function (e) {
