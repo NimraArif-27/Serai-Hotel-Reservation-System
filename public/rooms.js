@@ -364,6 +364,11 @@ document.getElementById('payNowBtn').addEventListener('click', function () {
       document.getElementById('totalCost').value = '';
       selectedPrice = 0;
 
+      //Clear Payment Methods
+      document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+        radio.checked = false;
+      });
+
       // ✅ Clear and hide payment section
       document.getElementById('paymentDetails').innerHTML = '';
       document.getElementById('paymentSection').style.display = 'none';
