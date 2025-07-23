@@ -101,3 +101,52 @@ document.querySelectorAll('input').forEach(input => {
     });
 });
 
+
+
+//section4 slider
+ let currentIndex = 0;
+const visibleRooms = 3;
+const roomWidth = 340; // 320 + 20 margin
+const slider = document.getElementById('room-slider');
+const rooms = document.querySelectorAll('.room');
+
+// Clone first and last visibleRooms elements
+for (let i = 0; i < visibleRooms; i++) {
+  const cloneFirst = rooms[i].cloneNode(true);
+  const cloneLast = rooms[rooms.length - 1 - i].cloneNode(true);
+  slider.appendChild(cloneFirst);
+  slider.insertBefore(cloneLast, slider.firstChild);
+}
+
+const totalItems = document.querySelectorAll('.room').length;
+const startIndex = visibleRooms;
+currentIndex = startIndex;
+
+// Set initial position
+slider.style.transform = `translateX(-${roomWidth * currentIndex}px)`;
+
+function slideRooms(direction) {
+  currentIndex += direction;
+  slider.style.transition = 'transform 0.5s ease-in-out';
+  slider.style.transform = `translateX(-${roomWidth * currentIndex}px)`;
+
+  slider.addEventListener('transitionend', handleLoop, { once: true });
+}
+
+function handleLoop() {
+  const actualItems = totalItems - visibleRooms * 2;
+
+  if (currentIndex >= actualItems + visibleRooms) {
+    currentIndex = visibleRooms;
+    slider.style.transition = 'none';
+    slider.style.transform = `translateX(-${roomWidth * currentIndex}px)`;
+  }
+
+  if (currentIndex < visibleRooms) {
+    currentIndex = actualItems + visibleRooms - 1;
+    slider.style.transition = 'none';
+    slider.style.transform = `translateX(-${roomWidth * currentIndex}px)`;
+  }
+}
+
+
