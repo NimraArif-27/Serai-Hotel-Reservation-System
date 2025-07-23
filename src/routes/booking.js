@@ -208,64 +208,6 @@ router.put('/:id/payment-status', async (req, res) => {
     res.status(500).json({ message: 'Server error while updating paymentStatus' });
   }
 });
-// PUT: /api/bookings/:id/payment-status
-// router.put('/:id/payment-status', async (req, res) => {
-//   try {
-//     const { paymentStatus } = req.body;
-//     const { id } = req.params;
-
-//     if (!paymentStatus) {
-//       return res.status(400).json({ message: 'Missing paymentStatus in request' });
-//     }
-
-//     // 1. Update the booking's paymentStatus
-//     const updatedBooking = await Booking.findByIdAndUpdate(
-//       id,
-//       { 'paymentDetails.paymentStatus': paymentStatus },
-//       { new: true }
-//     );
-
-//     if (!updatedBooking) {
-//       return res.status(404).json({ message: 'Booking not found' });
-//     }
-
-//     // 2. If booking is confirmed, update room statuses
-//     if (paymentStatus === 'confirmed') {
-//       const roomType = updatedBooking.roomType; // e.g., "Deluxe Room"
-//       const roomCount = updatedBooking.roomCount; // e.g., 2
-
-//       // ✅ Find available rooms of that type
-//       const availableRooms = await Room.find({
-//         type: roomType.toLowerCase(),
-//         status: 'available'
-//       }).limit(roomCount);
-
-//       if (availableRooms.length < roomCount) {
-//         return res.status(400).json({
-//           message: `Only ${availableRooms.length} rooms available of type "${roomType}"`
-//         });
-//       }
-
-//       const roomIdsToUpdate = availableRooms.map((room) => room._id);
-
-//       // ✅ Update only those specific rooms
-//       await Room.updateMany(
-//         { _id: { $in: roomIdsToUpdate } },
-//         { $set: { status: 'booked' } }
-//       );
-
-//       console.log(`✅ ${roomIdsToUpdate.length} rooms marked as booked`);
-//     }
-
-//     res.status(200).json({
-//       message: 'Payment status updated and rooms booked (if confirmed)',
-//       booking: updatedBooking
-//     });
-//   } catch (error) {
-//     console.error('❌ Error updating payment status:', error);
-//     res.status(500).json({ message: 'Server error while updating paymentStatus' });
-//   }
-// });
 
 
 
