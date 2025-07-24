@@ -271,6 +271,7 @@ input:-webkit-autofill, textarea:-webkit-autofill{
   padding-left: 630px;
   padding-top: 80px;
   color: #012305;
+  width: 200px;
   font-family: 'Cormorant Garamond', serif;
 }
 
