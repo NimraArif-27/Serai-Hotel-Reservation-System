@@ -501,3 +501,97 @@ input.error {
   margin-top: 10px;
 }
 
+/* =================== RESPONSIVE STYLES =================== */
+
+/* Large Tablets and below (≤ 1200px) */
+@media (max-width: 1200px) {
+  .container {
+    flex-direction: column;
+    padding: 0 40px;
+    gap: 30px;
+  }
+
+  .content-container h1,
+  .content-container p {
+    padding: 0 60px;
+  }
+}
+
+/* Tablets and small laptops (≤ 992px) */
+@media (max-width: 992px) {
+  .form-section,
+  .footer-section {
+    width: 100%;
+  }
+
+  .container {
+    padding: 0 30px;
+  }
+
+  .content-container h1,
+  .content-container p {
+    padding: 0 30px;
+  }
+
+  .content-container h1 {
+    font-size: 1.8rem;
+  }
+
+  .form-section {
+    padding: 30px;
+  }
+
+  .form-section button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Mobile devices (≤ 576px) */
+@media (max-width: 576px) {
+  .head-container {
+    font-size: 20px;
+    text-align: center;
+    padding: 40px 10px;
+  }
+
+  .container {
+    flex-direction: column;
+    padding: 0 20px;
+    margin: 30px auto;
+    gap: 20px;
+  }
+
+  .form-section {
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  .form-section button {
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .content-container h1 {
+    font-size: 1.6rem;
+    margin-top: 40px;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .content-container p {
+    font-size: 15px;
+    padding: 10px 20px;
+    text-align: justify;
+  }
+
+  .contact-info p {
+    font-size: 16px;
+  }
+
+  input,
+  textarea {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
