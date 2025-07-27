@@ -413,6 +413,8 @@ button:hover {
   color: #012305; 
   padding-right:150px;
   padding-left:150px ;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 800;
 }
 .content-container p {
   text-align: left;
