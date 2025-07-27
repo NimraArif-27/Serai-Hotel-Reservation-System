@@ -348,3 +348,4 @@ function updateBookingPaymentStatus(bookingId, newStatus) {
       console.error("Error updating payment status:", err);
     });
 }
+
