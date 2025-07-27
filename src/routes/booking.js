@@ -180,6 +180,94 @@ router.delete('/:id', async (req, res) => {
 });
 
 // PUT /api/bookings/:id/payment-status - update only paymentStatus field
+// router.put('/:id/payment-status', async (req, res) => {
+//   try {
+//     const { paymentStatus } = req.body;
+//     const { id } = req.params;
+
+//     if (!paymentStatus) {
+//       return res.status(400).json({ message: 'Missing paymentStatus in request' });
+//     }
+
+//     const updatedBooking = await Booking.findByIdAndUpdate(
+//       id,
+//       { paymentStatus },
+//       { new: true }
+//     );
+
+//     if (!updatedBooking) {
+//       return res.status(404).json({ message: 'Booking not found' });
+//     }
+
+//     res.status(200).json({
+//       message: 'Payment status updated successfully',
+//       booking: updatedBooking
+//     });
+//   } catch (error) {
+//     console.error('Error updating payment status:', error);
+//     res.status(500).json({ message: 'Server error while updating paymentStatus' });
+//   }
+// });
+
+
+
+
+// router.put('/:id/payment-status', async (req, res) => {
+//   try {
+//     const { paymentStatus } = req.body;
+//     const { id } = req.params;
+
+//     if (!paymentStatus) {
+//       return res.status(400).json({ message: 'Missing paymentStatus in request' });
+//     }
+
+//     // 1. Update the booking's paymentStatus
+//     const updatedBooking = await Booking.findByIdAndUpdate(
+//       id,
+//       { paymentStatus },
+//       { new: true }
+//     );
+
+//     if (!updatedBooking) {
+//       return res.status(404).json({ message: 'Booking not found' });
+//     }
+
+//     // 2. If status is 'confirmed', decrease the room count
+//     if (paymentStatus === 'confirmed') {
+//       const { roomType, roomCount } = updatedBooking;
+
+//       if (!roomType || !roomCount) {
+//         return res.status(400).json({ message: 'Booking is missing roomType or roomCount' });
+//       }
+
+//       // ✅ Case-insensitive match for room type
+//       const roomDoc = await Room.findOne({ type: { $regex: `^${roomType}$`, $options: 'i' } });
+
+//       if (!roomDoc) {
+//         return res.status(404).json({ message: `Room type '${roomType}' not found in rooms collection` });
+//       }
+
+//       if (roomDoc.count < roomCount) {
+//         return res.status(400).json({ message: `Only ${roomDoc.count} rooms available for '${roomDoc.type}', cannot confirm ${roomCount}` });
+//       }
+
+//       roomDoc.count -= roomCount;
+//       await roomDoc.save();
+
+//       console.log(`Room count updated for ${roomDoc.type}: now ${roomDoc.count} remaining`);
+//     }
+
+//     res.status(200).json({
+//       message: 'Payment status updated successfully',
+//       booking: updatedBooking
+//     });
+
+//   } catch (error) {
+//     console.error('Error updating payment status:', error);
+//     res.status(500).json({ message: 'Server error while updating payment status' });
+//   }
+// });
+
 router.put('/:id/payment-status', async (req, res) => {
   try {
     const { paymentStatus } = req.body;
@@ -189,6 +277,7 @@ router.put('/:id/payment-status', async (req, res) => {
       return res.status(400).json({ message: 'Missing paymentStatus in request' });
     }
 
+    // ✅ Update top-level paymentStatus
     const updatedBooking = await Booking.findByIdAndUpdate(
       id,
       { paymentStatus },
@@ -199,15 +288,42 @@ router.put('/:id/payment-status', async (req, res) => {
       return res.status(404).json({ message: 'Booking not found' });
     }
 
+    // ✅ If payment confirmed, check and reduce room count
+    if (paymentStatus === 'confirmed') {
+      const { roomType, roomCount } = updatedBooking;
+
+      const roomDoc = await Room.findOne({
+        type: { $regex: new RegExp('^' + roomType.replace(/[-\s]/g, '[-\\s]') + '$', 'i') }
+      });
+
+      if (!roomDoc) {
+        return res.status(404).json({ message: 'Matching room type not found' });
+      }
+
+      if (roomDoc.count < roomCount) {
+        return res.status(400).json({ message: `Only ${roomDoc.count} ${roomDoc.type}(s) available` });
+      }
+
+      roomDoc.count -= roomCount;
+      await roomDoc.save();
+    }
+
     res.status(200).json({
       message: 'Payment status updated successfully',
       booking: updatedBooking
     });
+
   } catch (error) {
     console.error('Error updating payment status:', error);
-    res.status(500).json({ message: 'Server error while updating paymentStatus' });
+    res.status(500).json({ message: 'Server error' });
   }
 });
+
+
+
+
+
+
 
 
 

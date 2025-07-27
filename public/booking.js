@@ -342,6 +342,7 @@ function updateBookingPaymentStatus(bookingId, newStatus) {
     .then((data) => {
       console.log("Updated payment status:", data);
       loadBookings(); // ✅ Refresh the bookings table
+      loadRooms();
     })
     .catch((err) => {
       console.error("Error updating payment status:", err);
