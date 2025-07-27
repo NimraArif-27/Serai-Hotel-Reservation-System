@@ -74,12 +74,12 @@
                 <label for="roomType">Room Type</label>
                 <select id="roomType" name="roomType" required>
                   <option value="">-- Select --</option>
-                  <option value="Single">Deluxe Room</option>
-                  <option value="Double">Junior Suite</option>
-                  <option value="Deluxe">Presidential Suite</option>
-                  <option value="Suite">Executive Suite</option>
-                  <option value="Suite">3-Bedroom Residence</option>
-                  <option value="Suite">4-Bedroom Residence</option>
+                  <option value="deluxe room">Deluxe Room</option>
+                  <option value="junior suite">Junior Suite</option>
+                  <option value="presidential suite">Presidential Suite</option>
+                  <option value="executive suite">Executive Suite</option>
+                  <option value="3-bedroom residence">3 Bedroom Residence</option>
+                  <option value="4-bedroom residence">4 Bedroom Residence</option>
 
                 </select>
               </div>
@@ -106,8 +106,9 @@
               <div class="form-group">
                 <button type="submit" id="submitBtn" disabled>Check Availability</button>
               </div>
-              
+              <div id="availabilityMessage" class="text-sm text-red-600 mt-2"></div>
             </form>
+
           </div>
           
         <div class="history">
@@ -260,5 +261,56 @@
     submitBtn.disabled = !isValid;
   });
   </script>
+
+
+<script>
+  const availabilityForm = document.getElementById("availabilityForm");
+  const availabilityMessage = document.getElementById("availabilityMessage");
+
+  availabilityForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const roomType = document.getElementById("roomType").value.trim();
+    const roomCount = parseInt(document.getElementById("roomCount").value.trim());
+
+    if (!roomType || isNaN(roomCount) || roomCount <= 0) {
+      availabilityMessage.textContent = "Please enter a valid room type and count.";
+      availabilityMessage.classList.add('text-red-600');
+      availabilityMessage.classList.remove('text-green-600');
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/rooms/check-availability', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ roomType, roomCount })
+      });
+
+      const result = await response.json();
+
+      availabilityMessage.classList.remove('text-red-600', 'text-green-600');
+      availabilityMessage.textContent = result.message;
+
+      if (result.available) {
+        availabilityMessage.classList.add('text-green-600');
+      } else {
+        availabilityMessage.classList.add('text-red-600');
+      }
+
+    } catch (error) {
+      console.error(error);
+      availabilityMessage.textContent = "Error checking availability.";
+      availabilityMessage.classList.add('text-red-600');
+      availabilityMessage.classList.remove('text-green-600');
+    }
+  });
+</script>
+
+
+
+
 </body>
 </html>

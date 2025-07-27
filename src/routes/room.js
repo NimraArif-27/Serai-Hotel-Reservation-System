@@ -73,6 +73,54 @@ router.post('/residence', upload.array('images', 3), async (req, res) => {
   }
 });
 
+// POST /api/rooms/check-availability
+router.post("/check-availability", async (req, res) => {
+  try {
+    let { roomType, roomCount } = req.body;
+
+    if (!roomType || !roomCount) {
+      return res.status(400).json({ message: "Missing room type or count" });
+    }
+
+    roomCount = parseInt(roomCount);
+    if (isNaN(roomCount)) {
+      return res.status(400).json({ message: "Invalid room count" });
+    }
+
+    const room = await Room.findOne({
+      type: { $regex: new RegExp(`^${roomType.trim()}$`, "i") } // 🔥 Case-insensitive match
+    });
+
+    if (!room) {
+      return res.status(404).json({ available: false, message: "❌ Room type is not found in DB" });
+    }
+
+    if (room.count >= roomCount) {
+      return res.status(200).json({
+        available: true,
+        message: `${roomCount} ${room.type}(s) are available.`,
+      });
+    } else if (room.count > 0) {
+      return res.status(200).json({
+        available: false,
+        message: `Only ${room.count} ${room.type}(s) available.`,
+      });
+    } else {
+      return res.status(200).json({
+        available: false,
+        message: `${room.type} is not available.`,
+      });
+    }
+  } catch (err) {
+    console.error("Server error:", err);
+    res.status(500).json({ available: false, message: "Server error" });
+  }
+});
+
+
+
+
+
 // GET all rooms
 router.get('/', async (req, res) => {
   try {
