@@ -538,3 +538,160 @@ body{
   color: inherit;
   display: block;
 }
+/* ============ Responsive Styles ============ */
+
+/* Small Laptops & Tablets (≤ 1024px) */
+@media (max-width: 1024px) {
+  .facilities-title {
+    font-size: 38px;
+    padding-top: 100px;
+    text-align: center;
+  }
+
+  .blog-content {
+    width: 210px;
+    font-size: 15px;
+    margin-top: 450px;
+    height: 55px;
+  }
+
+  .section2-content {
+    width: 95%;
+    justify-content: space-around;
+    gap: 20px;
+    height: auto;
+  }
+
+  .box {
+    width: 200px;
+    height: 90px;
+    margin-bottom: 20px;
+  }
+
+  .browse-title {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .facilities-section, .container, .browse-section {
+    padding: 30px 20px;
+  }
+}
+
+
+/* Tablets (≤ 768px) */
+@media (max-width: 768px) {
+  .facilities-title {
+    font-size: 32px;
+    padding-top: 100px;
+    text-align: center;
+  }
+
+  .facilities-section, .container, .browse-section {
+    padding: 25px;
+    max-width: 95%;
+    text-align: center;
+  }
+
+  .gym-blog,
+  .spa-blog,
+  .pool-blog,
+  .resturant-blog,
+  .laundary-blog {
+    height: 360px;
+    margin-bottom: 20px;
+  }
+
+  .blog-content {
+    width: 190px;
+    font-size: 14px;
+    margin-top: 320px;
+    height: 50px;
+  }
+
+  .section2-content {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .box {
+    width: 190;
+    height: 100px;
+    margin-bottom: 20px;
+  }
+
+  .box h2 {
+    font-size: 17px;
+  }
+
+  .browse-title {
+    font-size: 25px;
+    line-height: 38px;
+    text-align: center;
+  }
+}
+
+
+/* Mobile Devices (≤ 480px) */
+@media (max-width: 480px) {
+  .facilities-title {
+    font-size: 26px;
+    padding-top: 100px;
+    text-align: center;
+  }
+
+  .gym-blog,
+  .spa-blog,
+  .pool-blog,
+  .resturant-blog,
+  .laundary-blog {
+    height: 280px;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  .blog-content {
+    width: 150px;
+    font-size: 13px;
+    margin-top: 240px;
+    height: 42px;
+  }
+
+  .section2 {
+    height: auto;
+    padding: 20px 0;
+  }
+
+  .section2-content {
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    gap: 15px;
+    padding: 0 15px;
+  }
+
+  .box {
+    width: 190px;
+    height: 100px;
+    margin-bottom: 15px;
+  }
+
+  .box h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .browse-title {
+    font-size: 22px;
+    line-height: 34px;
+    text-align: center;
+  }
+
+  .facilities-section, .container, .browse-section {
+    padding: 20px;
+    text-align: center;
+  }
+}
