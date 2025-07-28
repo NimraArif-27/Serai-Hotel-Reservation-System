@@ -480,4 +480,119 @@ body{
 }
 
 
+/* =================== RESPONSIVE MEDIA QUERIES =================== */
+
+/* Medium devices (tablets, 768px to 991px) */
+@media (max-width: 991px) {
+  .first-title {
+    font-size: 36px;
+  }
+
+  .first-description {
+    font-size: 16px;
+  }
+
+  .section-blog,
+  .section2-blog {
+    flex-direction: column;
+    height: auto;
+    padding: 30px 20px;
+  }
+
+  .blog-img,
+  .section2-blog-img,
+  .blog-content,
+  .section2-blog-content {
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .blog-content h1,
+  .section2-blog-content h1 {
+    font-size: 26px;
+  }
+
+  .page-title h1 {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .purpose-container {
+    padding: 20px;
+  }
+
+  .purpose-item h2 {
+    font-size: 22px;
+  }
+}
+
+
+/* Small devices (mobile phones, ≤ 767px) */
+@media (max-width: 767px) {
+  .first-section {
+    padding-top: 100px;
+    padding-bottom: 30px;
+  }
+
+  .first-title {
+    font-size: 28px;
+  }
+
+  .first-description {
+    font-size: 15px;
+    padding: 0 10px;
+  }
+
+  .section-blog,
+  .section2-blog {
+    flex-direction: column;
+    height: auto;
+    padding: 20px 10px;
+  }
+
+  .blog-img,
+  .section2-blog-img,
+  .blog-content,
+  .section2-blog-content {
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .blog-content h1,
+  .section2-blog-content h1 {
+    font-size: 22px;
+  }
+
+  .section-blog p,
+  .section2-blog p {
+    font-size: 14px;
+  }
+
+  .page-title h1 {
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .intro-text {
+    padding: 0 10px;
+  }
+
+  .purpose-container {
+    padding: 10px;
+  }
+
+  .purpose-item h2 {
+    font-size: 20px;
+  }
+
+  .purpose-item {
+    font-size: 14px;
+  }
+}
 
