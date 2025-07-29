@@ -159,6 +159,88 @@ transition: background-color 5000s ease-in-out 0s;
 .hidden {
   display: none !important;
 }
+/* Desktop (≥ 993px): Sidebar right aligned, fixed width */
+@media (min-width: 993px) {
+  .admin-sidebar {
+    width: 400px;
+    right: -400px;
+  }
+
+  .admin-sidebar.active {
+    right: 0;
+  }
+
+  .admin-icon {
+    display: block;
+  }
+}
+
+/* Tablet & Mobile (≤ 992px): Fullscreen Sidebar */
+@media (max-width: 992px) {
+  .admin-sidebar {
+    width: 100%;
+    right: -100%;
+  }
+
+  .admin-sidebar.active {
+    right: 0;
+  }
+
+  .admin-icon {
+    font-size: 28px;
+    margin-right: 20px;
+  }
+
+}
+
+
+/* ==== Desktop view (≥ 993px) ==== */
+@media (min-width: 993px) {
+  .hamburger {
+    display: none;
+  }
+
+  .nav-menu {
+    display: flex !important;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+  }
+}
+
+/* ==== Mobile view (≤ 992px) ==== */
+@media (max-width: 992px) {
+  .hamburger {
+    display: block;
+    font-size: 26px;
+    cursor: pointer;
+    margin-left: auto;
+    margin-right: 20px;
+    color: #E9E9E9;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background-color: #012305;
+    width: 100%;
+    padding: 10px 20px;
+  }
+
+  .nav-menu.active {
+    display: flex !important;
+  }
+
+  .nav-link {
+    padding: 10px 0;
+    font-size: 18px;
+  }
+  .logo{
+    width:20%;
+    min-height: 10%;
+    margin-left: -100px;
+}
+}
 
 /*Footer*/
 footer {
@@ -345,6 +427,123 @@ footer {
       margin-bottom: 15px;
   }
 }
+/* For Tablets and Medium Devices (≤ 992px) */
+@media (max-width: 992px) {
+  .footer-container {
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-left: 30px;
+    margin-right: 30px;
+    gap: 30px;
+    padding: 0 20px;
+  }
+
+  .footer-logo,
+  .footer-links,
+  .footer-social {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .footer-links {
+    margin-left: 0;
+  }
+
+  .footer-about {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 10px;
+  }
+
+  .footer-heading1::after,
+  .footer-heading2::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .footer-nav {
+    margin: 0 auto;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    margin-top: 40px;
+  }
+}
+
+
+/* For Mobile Devices (≤ 600px) */
+@media (max-width: 600px) {
+  .footer-container {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0 15px;
+    gap: 40px;
+  }
+
+  .footer-logo,
+  .footer-links,
+  .footer-social {
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .footer-about {
+    width: 100%;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .footer-heading1,
+  .footer-heading2 {
+    font-size: 18px;
+    padding-left: 0;
+  }
+
+  .footer-heading1::after {
+    width: 100px;
+  }
+
+  .footer-heading2::after {
+    width: 120px;
+  }
+
+  .footer-nav li {
+    margin-bottom: 10px;
+  }
+
+  .footer-nav a {
+    font-size: 14px;
+  }
+
+  .social-icons {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .footer-bottom p {
+    font-size: 13px;
+  }
+
+  .footer-bg-pattern {
+    width: 150px;
+    height: 150px;
+  }
+
+  .logo-img {
+    width: 150px;
+  }
+}
+
 /*main content*/
 body{
   background-color: #e9e9e9;
@@ -443,4 +642,69 @@ body{
   padding-bottom: 20px;
   line-height: 1.5rem;
   color:black;
+}
+/* Tablets and small laptops (≤ 992px) */
+@media (max-width: 992px) {
+  .section-blog,
+  .section2-blog {
+    flex-direction: column;
+    height: auto;
+    padding: 40px 20px;
+  }
+
+  .blog-img,
+  .section2-blog-img,
+  .blog-content,
+  .section2-blog-content {
+    width: 100%;
+    height: auto;
+    padding: 0;
+    text-align: center;
+  }
+
+  .blog-img img,
+  .section2-blog-img img {
+    width: 100%;
+    height: auto;
+  }
+
+  .blog-content,
+  .section2-blog-content {
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .section2-blog-content {
+    padding-right: 0;
+  }
+}
+
+
+/* Mobile devices (≤ 600px) */
+@media (max-width: 600px) {
+  .first-section {
+    padding-top: 100px;
+    padding-bottom: 30px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .first-title {
+    font-size: 28px;
+  }
+
+  .first-description {
+    font-size: 14px;
+  }
+
+  .blog-content h1,
+  .section2-blog-content h1 {
+    font-size: 24px;
+  }
+
+  .section-blog p,
+  .section2-blog p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
 }

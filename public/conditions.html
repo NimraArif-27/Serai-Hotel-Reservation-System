@@ -19,6 +19,8 @@
                 <li><a href="rooms.html" class="nav-link">Rooms</a></li>
                 <li><a href="contact.html" class="nav-link">Contact Us</a></li>
             </ul>
+                <!-- Inside .navbar -->
+<div class="hamburger" onclick="toggleMenu()">☰</div>   
             <div class="admin-icon">
                 <i class="fas fa-user-shield" id="adminToggle"></i>
             </div>
@@ -215,6 +217,12 @@
         });
         
             </script>
+            <script>
+                function toggleMenu() {
+                  const menu = document.querySelector('.nav-menu');
+                  menu.classList.toggle('active');
+                }
+              </script>
 
 </body>
 </html>
