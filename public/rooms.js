@@ -37,8 +37,36 @@ function selectRoom(room, price) {
 }
 
 // Handle manual room selection from dropdown
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const res = await fetch("/api/rooms/types"); // e.g., [{ type: "deluxe room", price: 8000 }, ...]
+    const rooms = await res.json();
+
+    const dropdown = document.getElementById("roomType");
+
+    rooms.forEach(room => {
+      const roomTypeNormalized = normalize(room.type); // e.g., "deluxe room"
+
+      [...dropdown.options].forEach(option => {
+        const optionValueNormalized = normalize(option.value); // e.g., "Deluxe Room" → "deluxe room"
+
+        if (roomTypeNormalized === optionValueNormalized) {
+          option.setAttribute("data-price", room.price);
+        }
+      });
+    });
+  } catch (err) {
+    console.error("Failed to fetch room prices:", err);
+  }
+});
+
+function normalize(str) {
+  return str.toLowerCase().replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+
 document.getElementById('roomType').addEventListener('change', function () {
-  document.getElementById('roomTypeError').textContent = ''; // ✅ clear error
+  document.getElementById('roomTypeError').textContent = ''; // Clear error
 
   const selectedOption = this.options[this.selectedIndex];
   const price = selectedOption.dataset.price;
@@ -54,6 +82,25 @@ document.getElementById('roomType').addEventListener('change', function () {
     document.getElementById('stayDays').value = '';
   }
 });
+
+
+// document.getElementById('roomType').addEventListener('change', function () {
+//   document.getElementById('roomTypeError').textContent = ''; // ✅ clear error
+
+//   const selectedOption = this.options[this.selectedIndex];
+//   const price = selectedOption.dataset.price;
+
+//   if (price) {
+//     selectedPrice = parseInt(price);
+//     document.getElementById('pricePerNight').value = `$${price}`;
+//     calculateTotal();
+//   } else {
+//     selectedPrice = 0;
+//     document.getElementById('pricePerNight').value = '';
+//     document.getElementById('totalCost').value = '';
+//     document.getElementById('stayDays').value = '';
+//   }
+// });
 
 // Calculate total days and total cost
 function calculateTotal() {

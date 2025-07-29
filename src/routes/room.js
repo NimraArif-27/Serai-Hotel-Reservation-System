@@ -154,6 +154,16 @@ router.get('/count/only-residences', async (req, res) => {
     res.status(500).json({ error: 'Failed to count residences' });
   }
 });
+// GET only room type and price (for dropdown)
+router.get('/types', async (req, res) => {
+  try {
+    const rooms = await Room.find({}, 'type price').lean(); // Only fetch type and price
+    res.json(rooms);
+  } catch (err) {
+    console.error('Failed to fetch room types:', err);
+    res.status(500).json({ error: 'Failed to fetch room types' });
+  }
+});
 
 
 
